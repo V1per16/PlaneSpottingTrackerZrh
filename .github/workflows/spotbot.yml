@@ -2,8 +2,8 @@ name: ZRH Spotbot
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # alle 10 Minuten (GitHub startet manchmal ein paar Minuten später)
-  workflow_dispatch:          # "Run workflow"-Knopf für manuelle Läufe
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ["watchlist.yaml", "site/**", "spotbot/**"]
