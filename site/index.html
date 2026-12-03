@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1a">
+<title>ZRH Spotbot</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<style>
+  :root{
+    --bg:#0a0f1a; --ink:#e8edf6; --mute:#8b97ad; --line:rgba(255,255,255,.08);
+    --card:rgba(255,255,255,.05); --amber:#ffb627; --red:#ff5a5f; --green:#3ddc97; --blue:#5aa9ff;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink);
+    background:radial-gradient(1200px 600px at 80% -10%,#1b2a4a 0%,transparent 60%),
+               radial-gradient(900px 500px at -10% 110%,#2a1b3a 0%,transparent 55%),var(--bg);
+    min-height:100vh; padding-bottom:110px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 0}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 18px}
+  h1{font-size:26px;letter-spacing:-.02em;margin:0;font-weight:750}
+  h1 span{color:var(--amber)}
+  .sub{color:var(--mute);font-size:13px;margin-top:2px}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .refresh{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(14px);
+    border-radius:999px;padding:9px 14px;font-weight:600;white-space:nowrap}
+  .refresh:active{transform:scale(.97)}
+  .refresh.spin .ic{display:inline-block;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .banner{border:1px solid rgba(255,182,39,.35);background:rgba(255,182,39,.08);color:#ffd88a;
+    border-radius:14px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+  section{display:none} section.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px 16px;margin-bottom:10px}
+  .card.hit{border-color:rgba(255,90,95,.45);background:linear-gradient(135deg,rgba(255,90,95,.12),rgba(255,255,255,.04))}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .type{font-weight:700;font-size:16px}
+  .desc{color:var(--mute);font-size:13px}
+  .id{font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;margin-top:4px;color:#cfd8e8}
+  .meta{font-family:var(--mono);font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tag{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,90,95,.18);color:#ffb3b5}
+  .tag.soft{background:rgba(90,169,255,.15);color:#a9d0ff}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  .empty{color:var(--mute);text-align:center;padding:28px 10px}
+  .h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:18px 4px 8px;font-weight:700}
+  .status{font-size:12.5px;color:var(--mute);margin-top:22px;line-height:1.7}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .ok{background:var(--green)} .bad{background:var(--red)}
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));
+    display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(20,26,40,.72);
+    border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  nav button{border:0;background:transparent;padding:10px 16px;border-radius:999px;font-weight:650;color:var(--mute);font-size:14px;
+    display:inline-flex;align-items:center;white-space:nowrap}
+  nav button.on{background:rgba(255,255,255,.1);color:var(--ink)}
+  .badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ZRH <span>Spotbot</span></h1>
+      <div class="sub" id="updated">Lade Daten …</div>
+    </div>
+    <button class="refresh" id="refresh" title="Live-Daten neu laden"><span class="ic">↻</span> Aktualisieren</button>
+  </header>
+  <div id="banner"></div>
+
+  <section id="tab-live" class="on"></section>
+  <section id="tab-plan"></section>
+  <section id="tab-alerts"></section>
+
+  <div class="status" id="status"></div>
+</div>
+
+<nav>
+  <button data-tab="live" class="on">Live<span id="b-live"></span></button>
+  <button data-tab="plan">Flugplan<span id="b-plan"></span></button>
+  <button data-tab="alerts">Alarme<span id="b-alerts"></span></button>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DATA = null, liveSource = "Bot";
+
+// ── Tabs ──────────────────────────────────────────────────────────
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "tab-" + b.dataset.tab));
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
+
+// ── Same rules as the bot (spotbot/rules.py), for the live refresh in the browser ──
+const EMERGENCY = {"7700":"Notfall (7700)","7600":"Funkausfall (7600)","7500":"Entführung (7500)"};
+function distNm(a, b, c, d){
+  const r = Math.PI/180, x = Math.sin((c-a)*r/2)**2 + Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;
+  return 2*3440.065*Math.asin(Math.sqrt(x));
+}
+function normalise(ac, ap){
+  const lat = ac.lat ?? ac.lastPosition?.lat, lon = ac.lon ?? ac.lastPosition?.lon;
+  if (lat == null || lon == null) return null;
+  const ground = ac.alt_baro === "ground";
+  return { hex:(ac.hex||"").toLowerCase().replace("~",""), callsign:(ac.flight||"").trim().toUpperCase(),
+    reg:(ac.r||"").toUpperCase(), type:(ac.t||"").toUpperCase(), desc:ac.desc||"", operator:ac.ownOp||"",
+    alt_ft: ground ? 0 : (typeof ac.alt_baro === "number" ? ac.alt_baro : ac.alt_geom), on_ground: ground,
+    vrate: ac.baro_rate ?? ac.geom_rate, squawk: ac.squawk||"", military: !!((ac.dbFlags||0) & 1),
+    dist_nm: Math.round(distNm(ap.lat, ap.lon, lat, lon)*10)/10 };
+}
+function reasons(ac, R){
+  if (ac.dist_nm > R.alert_radius_nm) return [];
+  const low = ac.on_ground || (typeof ac.alt_ft === "number" && ac.alt_ft <= R.max_alt_ft), out = [];
+  if (R.emergency_squawks && EMERGENCY[ac.squawk]) out.push(EMERGENCY[ac.squawk]);
+  if (ac.military && (low || R.military_any_alt)) out.push("Militär");
+  if (!low) return out;
+  if (ac.reg && R.registrations.includes(ac.reg.replace("-",""))) out.push("Watchlist-Kennzeichen");
+  if (ac.type && R.rare_types.includes(ac.type)) out.push("Seltener Typ");
+  const p = R.callsign_prefixes.find(p => ac.callsign.startsWith(p)); if (p) out.push("Callsign " + p);
+  if (R.known_types && ac.type && !R.known_types.includes(ac.type)) out.push("Erstbesuch (Typ noch nie gesehen)");
+  return out;
+}
+
+// ── Rendering ─────────────────────────────────────────────────────
+const fmtAlt = a => a.on_ground ? "am Boden" : (typeof a.alt_ft === "number" ? a.alt_ft.toLocaleString("de-CH") + " ft" : "–");
+const trend = a => (a.on_ground || typeof a.vrate !== "number") ? "" : a.vrate < -300 ? " ↓" : a.vrate > 300 ? " ↑" : "";
+const tags = (rs, soft) => rs && rs.length ? `<div class="tags">${rs.map(r => `<span class="tag${soft?" soft":""}">${esc(r)}</span>`).join("")}</div>` : "";
+const timeOf = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}); };
+const dayTime = iso => { const d = new Date(iso); if (isNaN(d)) return "";
+  const today = new Date().toDateString() === d.toDateString();
+  return (today ? "heute " : d.toLocaleDateString("de-CH",{weekday:"short",day:"2-digit",month:"2-digit"}) + " ") + timeOf(iso); };
+const badge = (id, n) => $(id).innerHTML = n ? `<span class="badge">${n}</span>` : "";
+
+function renderLive(list){
+  const hits = list.filter(a => a.reasons.length), rest = list.filter(a => !a.reasons.length);
+  const card = a => `<div class="card${a.reasons.length?" hit":""}">
+      <div class="row"><div><div class="type">${esc(a.type || "Typ ?")}</div><div class="desc">${esc(a.desc || a.operator || "")}</div></div>
+      <div class="meta">${a.dist_nm} NM<br>${fmtAlt(a)}${trend(a)}</div></div>
+      <div class="id">${[a.reg, a.callsign].filter(Boolean).map(esc).join(" · ") || esc(a.hex.toUpperCase())}
+        · <a href="https://globe.adsb.lol/?icao=${esc(a.hex)}" target="_blank" rel="noopener">Karte</a></div>
+      ${tags(a.reasons)}</div>`;
+  $("#tab-live").innerHTML =
+    `<div class="h2">Interessant gerade (${hits.length})</div>` +
+    (hits.length ? hits.map(card).join("") : `<div class="card empty">Im Moment nichts Spezielles in der Nähe.</div>`) +
+    `<div class="h2">Übriger Verkehr unter ${DATA.rules.max_alt_ft.toLocaleString("de-CH")} ft · ${DATA.rules.alert_radius_nm} NM</div>` +
+    (rest.length ? rest.slice(0, 40).map(card).join("") : `<div class="card empty">Keine Flugzeuge.</div>`);
+  badge("#b-live", hits.length);
+}
+
+function renderPlan(list){
+  const card = f => `<div class="card${f.reasons.length?" hit":""}">
+      <div class="row"><div><div class="type">${f.direction==="arr"?"🛬":"🛫"} ${esc(f.flight || "–")}</div>
+        <div class="desc">${esc(f.airline)}${f.place ? (f.direction==="arr"?" · aus ":" · nach ")+esc(f.place) : ""}</div></div>
+      <div class="meta">${esc(f.scheduled_fmt)}${f.expected_fmt && f.expected_fmt!==f.scheduled_fmt ? "<br>erw. "+esc(f.expected_fmt) : ""}</div></div>
+      <div class="id">${[f.type, f.reg].filter(Boolean).map(esc).join(" · ") || "Typ unbekannt"}</div>
+      ${f.reasons.length ? tags(f.reasons) : tags(["Nicht-Linienflug"], true)}</div>`;
+  const hits = list.filter(f => f.reasons.length), other = list.filter(f => !f.reasons.length);
+  const ok = (DATA.status.zrh || "").startsWith("ok");
+  $("#tab-plan").innerHTML = !ok
+    ? `<div class="card empty">Flughafen-Daten gerade nicht verfügbar.<br><small>${esc(DATA.status.zrh || "")}</small></div>`
+    : `<div class="h2">Specials im Flugplan (${hits.length})</div>` +
+      (hits.length ? hits.map(card).join("") : `<div class="card empty">Keine Treffer aus deiner Watchlist.</div>`) +
+      `<div class="h2">Nicht-Linienflüge (${other.length})</div>` +
+      (other.length ? other.map(card).join("") : `<div class="card empty">Keine.</div>`);
+  badge("#b-plan", hits.length);
+}
+
+function renderAlerts(list){
+  $("#tab-alerts").innerHTML = `<div class="h2">Gesendete Alarme · letzte 48 h</div>` + (list.length
+    ? list.map(r => `<div class="card"><div class="row"><div><div class="type">${esc(r.title)}</div>
+        <div class="desc">${esc(r.detail || "")}</div></div><div class="meta">${dayTime(r.time)}<br>${esc(r.source)}</div></div>
+        ${r.link ? `<div class="id"><a href="${esc(r.link)}" target="_blank" rel="noopener">Auf Karte zeigen</a></div>` : ""}
+        ${tags(r.reasons)}</div>`).join("")
+    : `<div class="card empty">Noch keine Alarme.</div>`);
+  badge("#b-alerts", 0);
+}
+
+function render(){
+  $("#updated").textContent = `Bot-Lauf ${dayTime(DATA.generated)} · Live: ${liveSource}`;
+  $("#banner").innerHTML = DATA.learning_until
+    ? `<div class="banner">Lernphase bis ${new Date(DATA.learning_until).toLocaleDateString("de-CH")}: Der Bot merkt sich, welche Typen normal sind. „Erstbesuch“-Alarme starten danach.</div>` : "";
+  renderLive(DATA.live); renderPlan(DATA.schedule); renderAlerts(DATA.recent);
+  const s = DATA.status, line = (n, v) => v ? `<div><span class="dot ${String(v).startsWith("ok")||v==="gesendet"?"ok":"bad"}"></span>${n}: ${esc(v)}</div>` : "";
+  $("#status").innerHTML = line("adsb.lol", s.adsb) + line("Flughafen ZRH", s.zrh) + line("WhatsApp", s.whatsapp) +
+    `<div style="margin-top:6px">Live-Daten: <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL)</div>`;
+}
+
+async function loadData(){
+  const r = await fetch("data.json?" + Date.now(), {cache: "no-store"});
+  DATA = await r.json(); liveSource = "Bot"; render();
+}
+
+async function liveRefresh(){
+  const btn = $("#refresh"); btn.classList.add("spin");
+  try {
+    await loadData();
+    const R = DATA.rules, ap = DATA.airport;
+    const r = await fetch(`https://api.adsb.lol/v2/point/${ap.lat}/${ap.lon}/${Math.round(R.query_radius_nm)}`);
+    if (!r.ok) throw new Error(r.status);
+    const raw = (await r.json()).ac || [];
+    const list = raw.map(a => normalise(a, ap)).filter(Boolean).map(a => ({...a, reasons: reasons(a, R)}))
+      .filter(a => a.dist_nm <= R.alert_radius_nm &&
+        (a.on_ground || (typeof a.alt_ft === "number" && a.alt_ft <= R.max_alt_ft) || a.reasons.length))
+      .sort((a, b) => (!a.reasons.length - !b.reasons.length) || a.dist_nm - b.dist_nm);
+    DATA.live = list; liveSource = "direkt " + new Date().toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}); render();
+  } catch (e) {
+    liveSource = "Bot (Direktabfrage nicht möglich)"; if (DATA) render();
+  } finally { btn.classList.remove("spin"); }
+}
+
+$("#refresh").onclick = liveRefresh;
+liveRefresh();
+setInterval(liveRefresh, 60000);
+</script>
+</body>
+</html>

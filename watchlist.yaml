@@ -1,0 +1,86 @@
+# ─────────────────────────────────────────────────────────────
+#  ZRH Spotbot – Einstellungen & Watchlist
+#  Diese Datei kannst du direkt auf GitHub bearbeiten (Stift-Symbol).
+#  Änderungen gelten ab dem nächsten Durchlauf (alle ~10 Minuten).
+# ─────────────────────────────────────────────────────────────
+
+flughafen:
+  name: Zürich (ZRH / LSZH)
+  lat: 47.4647
+  lon: 8.5492
+
+live:
+  # Wie weit um ZRH herum adsb.lol abgefragt wird (nautische Meilen)
+  abfrage_radius_nm: 60
+  # Nur Flugzeuge innerhalb dieses Radius lösen Alarme aus
+  alarm_radius_nm: 40
+  # Nur Flugzeuge unter dieser Höhe (Fuss) – so fallen Überflüge in
+  # Reiseflughöhe weg und es bleiben An- und Abflüge von ZRH übrig
+  max_hoehe_ft: 15000
+  # Militär auch in grosser Höhe melden? (true / false)
+  militaer_jede_hoehe: false
+
+# ICAO-Typcodes, die als selten gelten (Beispiele – anpassen!)
+# Typcodes findest du z.B. auf globe.adsb.lol oder skybrary.aero
+seltene_typen:
+  - A124   # Antonov An-124
+  - AN12   # Antonov An-12
+  - AN26
+  - IL76   # Iljuschin Il-76
+  - IL62
+  - B742   # Boeing 747-200
+  - B744   # Boeing 747-400
+  - B748   # Boeing 747-8
+  - B74S   # Boeing 747SP
+  - MD11
+  - DC10
+  - A306   # Airbus A300-600
+  - A310
+  - B752   # Boeing 757-200
+  - B753
+  - A400   # Airbus A400M
+  - C17    # Boeing C-17
+  - C130   # Hercules
+  - C30J
+  - K35R   # KC-135
+  - E3TF   # AWACS
+  - A3ST   # Beluga
+  - A337   # BelugaXL
+
+# Callsign-Anfänge (die ersten Buchstaben) von Staats-/Luftwaffenflügen
+# und Airlines, die du speziell finden willst (Beispiele – anpassen!)
+callsign_praefixe:
+  - SAM    # US Special Air Mission (Regierung)
+  - RCH    # US Air Force "Reach"
+  - GAF    # Deutsche Luftwaffe
+  - CTM    # Französische Luftwaffe
+  - FAF
+  - IAM    # Italienische Luftwaffe
+  - BAF    # Belgische Luftwaffe
+  - RRR    # Royal Air Force
+  - CFC    # Kanadische Luftwaffe
+  - PLF    # Polnische Luftwaffe
+  - NATO
+
+# Einzelne Kennzeichen, auf die du wartest (z.B. Sonderbemalungen)
+kennzeichen:
+  # - HB-JNA
+  # - D-ABYA
+
+# Alarm, wenn ein Flugzeugtyp zum ersten Mal überhaupt gesehen wird.
+# Damit am Anfang nicht alles als "neu" gemeldet wird, lernt der Bot
+# zuerst so viele Tage lang still mit, was normal ist.
+erstbesuch:
+  aktiv: true
+  lerntage: 7
+
+# Notfall-Squawks melden (7700 Notfall, 7600 Funkausfall, 7500 Entführung)
+notfall_squawks: true
+
+flughafen_daten:
+  # Flughafen-Flugplan zusätzlich abfragen (falls erreichbar)
+  aktiv: true
+  # Auch alle Nicht-Linienflüge (Privat-, Business-, Frachtflüge) per
+  # WhatsApp melden? Achtung: in Zürich sind das sehr viele Businessjets.
+  # Auf der Website werden sie so oder so angezeigt.
+  nichtlinien_melden: false
