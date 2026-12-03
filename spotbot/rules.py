@@ -13,7 +13,7 @@ def _prefix_hit(callsign: str, prefixes: list[str]) -> str | None:
     return None
 
 
-def live_reasons(ac: dict, cfg: Config, known_types: set[str], learning: bool) -> list[str]:
+def live_reasons(ac: dict, cfg: Config, known_types: set[str], learning: bool, rare_check=None) -> list[str]:
     """Reasons why a live aircraft is interesting. Empty list = not interesting."""
     if ac["dist_nm"] > cfg.alert_radius_nm:
         return []
@@ -36,6 +36,10 @@ def live_reasons(ac: dict, cfg: Config, known_types: set[str], learning: bool) -
         reasons.append(f"Callsign {hit}")
     if cfg.first_seen_active and not learning and ac["type"] and ac["type"] not in known_types:
         reasons.append("Erstbesuch (Typ noch nie gesehen)")
+    elif rare_check and not learning and ac["type"] and "Seltener Typ" not in reasons:
+        label = rare_check(ac["type"])
+        if label:
+            reasons.append(label)
     return reasons
 
 

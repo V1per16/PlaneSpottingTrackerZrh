@@ -10,7 +10,7 @@ import shutil
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import config, notify, rules, state as st
+from . import config, logbook, notify, rules, state as st
 from .sources import adsb, zrh
 
 TZ = ZoneInfo("Europe/Zurich")
@@ -75,6 +75,23 @@ def run() -> int:
     known = set(state["types_seen"])
     status = {}
 
+    # ── Logbook & rarity: "rare" = seen on at most N days in the last X days.
+    # While there is less history than X days, the limit is scaled down (min. 1 day).
+    lb = logbook.load(today)
+    window = cfg.rarity_window_days
+    hist = min(logbook.history_days(lb, today), window)
+    rare_limit = max(1, round(cfg.rarity_max_days * hist / window))
+
+    # Only judge rarity once the logbook itself has a week of history
+    # (protects against a flood of alerts if the logbook is ever reset).
+    rarity_ready = cfg.rarity_active and logbook.history_days(lb, today) >= cfg.learning_days
+
+    def rare_check(t: str):
+        if not rarity_ready:
+            return None
+        n = logbook.type_days(lb, t)
+        return f"Selten (an {n} von {hist} Tagen)" if n <= rare_limit else None
+
     # ── Live data ────────────────────────────────────────────────
     live_now, new_live = [], []
     try:
@@ -86,8 +103,10 @@ def run() -> int:
         aircraft = []
         status["adsb"] = f"Fehler: {exc}" if str(exc) else f"Fehler: {type(exc).__name__}"
     for ac in aircraft:
-        reasons = rules.live_reasons(ac, cfg, known, learning)
         low = ac["on_ground"] or (isinstance(ac["alt_ft"], (int, float)) and ac["alt_ft"] <= cfg.max_alt_ft)
+        if ac["dist_nm"] <= cfg.alert_radius_nm and low:
+            logbook.record(lb, ac, today)   # count today before judging rarity
+        reasons = rules.live_reasons(ac, cfg, known, learning, rare_check)
         if ac["dist_nm"] <= cfg.alert_radius_nm and (low or reasons):
             live_now.append({**ac, "reasons": reasons})
         if reasons:
@@ -139,6 +158,8 @@ def run() -> int:
         status["whatsapp"] = ("gesendet" if sent_ok else "Fehler beim Senden") if configured else "nicht eingerichtet"
 
     st.save(state)
+    logbook.prune(lb, today, window)
+    logbook.save(lb)
 
     # ── Website data ─────────────────────────────────────────────
     PUBLIC.mkdir(exist_ok=True)
@@ -164,9 +185,12 @@ def run() -> int:
             "registrations": sorted(cfg.registrations),
             "emergency_squawks": cfg.emergency_squawks,
             "known_types": sorted(state["types_seen"]) if cfg.first_seen_active and not learning else None,
+            "rarity": {"active": rarity_ready and not learning, "window": window, "history": hist,
+                       "limit": rare_limit, "max_days": cfg.rarity_max_days},
         },
     }
     (PUBLIC / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    shutil.copy(logbook.FILE, PUBLIC / "logbook.json")
 
     print(f"[{now_iso}] adsb: {status.get('adsb')} | zrh: {status.get('zrh')} | "
           f"neue Alarme: {len(lines)} | Lernphase: {'ja' if learning else 'nein'}")

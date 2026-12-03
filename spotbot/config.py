@@ -26,6 +26,9 @@ class Config:
     emergency_squawks: bool = True
     zrh_active: bool = True
     zrh_alert_noncommercial: bool = False
+    rarity_active: bool = True
+    rarity_window_days: int = 90
+    rarity_max_days: int = 3
 
 
 def _upper_list(values) -> list[str]:
@@ -39,6 +42,7 @@ def load(path: Path | None = None) -> Config:
     live = raw.get("live") or {}
     first = raw.get("erstbesuch") or {}
     zrh = raw.get("flughafen_daten") or {}
+    rare = raw.get("seltenheit") or {}
     return Config(
         airport_name=ap.get("name", Config.airport_name),
         lat=float(ap.get("lat", Config.lat)),
@@ -55,4 +59,7 @@ def load(path: Path | None = None) -> Config:
         emergency_squawks=bool(raw.get("notfall_squawks", True)),
         zrh_active=bool(zrh.get("aktiv", True)),
         zrh_alert_noncommercial=bool(zrh.get("nichtlinien_melden", False)),
+        rarity_active=bool(rare.get("aktiv", True)),
+        rarity_window_days=int(rare.get("zeitraum_tage", 90)),
+        rarity_max_days=int(rare.get("max_tage", 3)),
     )

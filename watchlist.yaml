@@ -74,6 +74,15 @@ erstbesuch:
   aktiv: true
   lerntage: 7
 
+# Automatisch "selten": ein Typ, der in den letzten <zeitraum_tage> Tagen an
+# höchstens <max_tage> Tagen da war. Solange der Bot noch weniger Tage Geschichte
+# hat, wird die Grenze anteilig kleiner (mindestens 1 Tag).
+# Startet wie die Erstbesuche erst nach der Lernphase.
+seltenheit:
+  aktiv: true
+  zeitraum_tage: 90
+  max_tage: 3
+
 # Notfall-Squawks melden (7700 Notfall, 7600 Funkausfall, 7500 Entführung)
 notfall_squawks: true
 

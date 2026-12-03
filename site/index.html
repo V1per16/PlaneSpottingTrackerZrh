@@ -39,9 +39,12 @@
   .reload[aria-busy=true]{opacity:.5}
   .stamp{color:var(--muted);font-size:14px;margin:8px 0 0}
 
-  nav{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:14px;border-bottom:1.5px solid var(--ink);display:flex;gap:22px}
-  nav button{border:0;background:none;padding:10px 0 9px;font:600 21px/1 var(--cond);color:var(--muted);cursor:pointer;
-    border-bottom:4px solid transparent;margin-bottom:-1.5px}
+  nav{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:14px;border-bottom:1.5px solid var(--ink);display:flex;gap:20px;
+    overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;white-space:nowrap;border:0;background:none;padding:10px 0 9px;font:600 21px/1 var(--cond);color:var(--muted);cursor:pointer;
+    border-bottom:4px solid transparent}
+  @media (max-width:420px){ nav{gap:16px} nav button{font-size:19px} }
   nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
   nav .n{font-weight:500;margin-left:3px}
 
@@ -78,6 +81,12 @@
   .row .sub{font-size:14px;color:var(--muted);line-height:1.3}
   .row .where{font-size:16px}
 
+  .search{width:100%;font:500 17px var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--ink);
+    border-radius:4px;padding:10px 12px;margin:18px 0 4px}
+  .search::placeholder{color:var(--muted)}
+  .typebox{background:var(--surface);border-left:4px solid var(--ink);padding:10px 12px;margin:12px 0;font-size:15px}
+  .typebox b{font:700 20px var(--cond)}
+  .seen{font-size:13.5px;color:var(--muted);margin-top:6px}
   .empty{padding:22px 0;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
   footer{margin:34px 0 60px;font-size:14px;color:var(--muted)}
   footer p{margin:4px 0}
@@ -104,18 +113,23 @@
     <button role="tab" aria-selected="true" data-tab="live">Jetzt<span class="n" id="n-live"></span></button>
     <button role="tab" aria-selected="false" data-tab="plan">Flugplan<span class="n" id="n-plan"></span></button>
     <button role="tab" aria-selected="false" data-tab="sent">Gemeldet<span class="n" id="n-sent"></span></button>
+    <button role="tab" aria-selected="false" data-tab="log">Logbuch</button>
   </nav>
   <div id="note"></div>
   <section id="tab-live"></section>
   <section id="tab-plan" hidden></section>
   <section id="tab-sent" hidden></section>
+  <section id="tab-log" hidden>
+    <input class="search" id="q" type="search" placeholder="Kennzeichen, Typ oder Airline suchen" autocomplete="off" aria-label="Logbuch durchsuchen">
+    <div id="log"></div>
+  </section>
   <footer id="foot"></footer>
 </div>
 
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let DATA = null, liveNote = "";
+let DATA = null, LOG = null, liveNote = "";
 
 /* ── Tabs ─────────────────────────────────────────── */
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
@@ -200,6 +214,14 @@ const signs = (rs, extra) => `<div class="signs">${(rs||[]).map(r => `<span clas
 const name = a => [a.desc || a.type || "Typ unbekannt", a.operator].filter(Boolean).join(", ");
 const photoBox = (hex, reg, size) => `<div class="${size === "large" ? "photo" : "thumb"}" data-photo data-size="${size}" data-hex="${esc(hex||"")}" data-reg="${esc(reg||"")}"></div>`;
 
+const dateCH = d => new Date(d + "T12:00:00").toLocaleDateString("de-CH",{day:"numeric",month:"numeric",year:"numeric"});
+const today = () => new Date().toLocaleDateString("sv-SE");
+function visits(a){
+  const e = LOG?.aircraft?.[a.reg || ("#" + a.hex)];
+  if (!e) return "";
+  if (e.days <= 1) return "Zum ersten Mal gesehen";
+  return `An ${e.days} Tagen gesehen, zuerst am ${dateCH(e.first)}`;
+}
 function hitCard(a){
   return `<article class="hit">
     <div>${photoBox(a.hex, a.reg, "large")}<div class="credit"></div></div>
@@ -208,6 +230,7 @@ function hitCard(a){
       <div class="line"><div class="what">${esc(name(a))}${a.callsign && a.reg ? `<br><span style="color:var(--muted)">Flug ${esc(a.callsign)}</span>` : ""}</div>
         <div class="where">${a.dist_nm} NM<small>${alt(a)}${trend(a)}</small></div></div>
       ${signs(a.reasons)}
+      ${visits(a) ? `<div class="seen">${esc(visits(a))}</div>` : ""}
       <div class="links"><a href="https://globe.adsb.lol/?icao=${esc(a.hex)}" target="_blank" rel="noopener">Auf der Karte verfolgen</a></div>
     </div></article>`;
 }
@@ -257,22 +280,48 @@ function renderSent(list){
   watchPhotos($("#tab-sent"));
 }
 
+function renderLog(){
+  const box = $("#log");
+  if (!LOG) { box.innerHTML = `<p class="empty">Das Logbuch ist noch leer. Es füllt sich ab dem nächsten Bot-Lauf.</p>`; return; }
+  const q = $("#q").value.trim().toUpperCase().replace(/\s+/g, " ");
+  const all = Object.entries(LOG.aircraft).map(([k, e]) => ({key: k, ...e}));
+  const hits = (q ? all.filter(e => [e.key, e.type, e.desc, e.op, e.cs].some(x => (x || "").toUpperCase().includes(q))) : all)
+    .sort((a, b) => b.last.localeCompare(a.last) || b.days - a.days);
+  const t = LOG.types[q];
+  const typeInfo = t ? `<div class="typebox"><b>${esc(q)}</b>${t.desc ? " " + esc(t.desc) : ""}<br>
+      In den letzten 90 Tagen an ${t.days.length} ${t.days.length === 1 ? "Tag" : "Tagen"} gesehen, insgesamt an ${t.total}.
+      Zuerst am ${dateCH(t.first)}${t.days.length ? `, zuletzt am ${dateCH(t.days[t.days.length - 1])}` : ""}.</div>` : "";
+  const row = e => `<div class="row">${photoBox(e.hex || "", e.key.startsWith("#") ? "" : e.key, "small")}
+      <div><div class="id">${esc(e.key.startsWith("#") ? (e.cs || e.key) : e.key)}</div>
+        <div class="sub">${esc([e.type, e.desc, e.op].filter(Boolean).join(", "))}</div></div>
+      <div class="where">${e.last === today() ? "heute" : esc(dateCH(e.last))}<small>${e.days} ${e.days === 1 ? "Tag" : "Tage"}</small></div></div>`;
+  box.innerHTML = typeInfo +
+    `<h2>${q ? "Treffer" : "Zuletzt gesehen"} <span class="count">${hits.length}</span></h2>` +
+    (hits.length ? hits.slice(0, 120).map(row).join("") + (hits.length > 120 ? `<p class="seen">Die ersten 120 von ${hits.length}. Such genauer, um den Rest zu sehen.</p>` : "")
+                 : `<p class="empty">Nichts gefunden für „${esc($("#q").value)}“.</p>`) +
+    `<p class="seen">${Object.keys(LOG.aircraft).length} Flugzeuge und ${Object.keys(LOG.types).length} Typen seit ${dateCH(LOG.started)}.</p>`;
+  watchPhotos(box);
+}
+$("#q").addEventListener("input", renderLog);
+
 function render(){
   $("#stamp").textContent = `Letzter Bot-Lauf ${when(DATA.generated)}. ${liveNote}`;
   $("#note").innerHTML = DATA.learning_until
     ? `<p class="note"><strong>Lernphase bis ${new Date(DATA.learning_until).toLocaleDateString("de-CH")}.</strong> Bis dann merkt sich der Bot, welche Typen in Zürich normal sind. Danach meldet er auch Erstbesuche.</p>` : "";
-  renderLive(DATA.live); renderPlan(DATA.schedule); renderSent(DATA.recent);
+  renderLive(DATA.live); renderPlan(DATA.schedule); renderSent(DATA.recent); renderLog();
   const s = DATA.status, line = (n, v, good) => v ? `<p class="${good ? "ok" : "bad"}">${n}: ${esc(v)}</p>` : "";
   $("#foot").innerHTML =
     line("Live-Daten", s.adsb, String(s.adsb).startsWith("ok")) +
     line("Flugplan Flughafen Zürich", s.zrh, String(s.zrh).startsWith("ok")) +
     line("WhatsApp", s.whatsapp, s.whatsapp === "gesendet") +
+    (DATA.rules.rarity?.active ? `<p>Als selten gilt ein Typ, der in den letzten ${DATA.rules.rarity.history} Tagen an höchstens ${DATA.rules.rarity.limit} ${DATA.rules.rarity.limit === 1 ? "Tag" : "Tagen"} da war (Ziel: ${DATA.rules.rarity.max_days} von ${DATA.rules.rarity.window}).</p>` : "") +
     `<p style="margin-top:12px">Positionen von <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL), <a href="https://airplanes.live" target="_blank" rel="noopener">airplanes.live</a> und <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>, Fotos von <a href="https://www.planespotters.net" target="_blank" rel="noopener">Planespotters.net</a>.</p>`;
 }
 
 async function loadData(){
   const r = await fetch("data.json?" + Date.now(), {cache: "no-store"});
   DATA = await r.json();
+  try { const l = await fetch("logbook.json?" + Date.now(), {cache: "no-store"}); LOG = l.ok ? await l.json() : null; } catch (e) { LOG = null; }
 }
 async function refresh(){
   const btn = $("#reload"); btn.setAttribute("aria-busy", "true");
