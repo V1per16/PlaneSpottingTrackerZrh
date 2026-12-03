@@ -57,6 +57,7 @@ def schedule_line(fl: dict, reasons: list[str]) -> str:
 
 def run() -> int:
     cfg = config.load()
+    (config.ROOT / "state").mkdir(exist_ok=True)
     state = st.load()
     now = datetime.now(TZ)
     now_iso = now.isoformat(timespec="seconds")
@@ -78,10 +79,12 @@ def run() -> int:
     live_now, new_live = [], []
     try:
         aircraft = adsb.fetch(cfg.lat, cfg.lon, cfg.query_radius_nm)
-        status["adsb"] = f"ok – {len(aircraft)} Flugzeuge im Umkreis von {int(cfg.query_radius_nm)} NM"
+        source = getattr(adsb, "LAST_SOURCE", "") or "adsb.lol"
+        backup = f" (Backup, weil {', '.join(adsb.LAST_ERRORS)})" if getattr(adsb, "LAST_ERRORS", None) else ""
+        status["adsb"] = f"ok – {len(aircraft)} Flugzeuge im Umkreis von {int(cfg.query_radius_nm)} NM über {source}{backup}"
     except Exception as exc:  # network/API problems must not stop the run
         aircraft = []
-        status["adsb"] = f"Fehler: {type(exc).__name__}"
+        status["adsb"] = f"Fehler: {exc}" if str(exc) else f"Fehler: {type(exc).__name__}"
     for ac in aircraft:
         reasons = rules.live_reasons(ac, cfg, known, learning)
         low = ac["on_ground"] or (isinstance(ac["alt_ft"], (int, float)) and ac["alt_ft"] <= cfg.max_alt_ft)

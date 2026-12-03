@@ -1,12 +1,26 @@
-"""Live aircraft around the airport from adsb.lol (free, unfiltered, no key)."""
+"""Live aircraft around the airport.
+
+Three free community networks with the same data format (readsb "v2" API).
+They are tried in order; the first one that answers is used:
+  1. adsb.lol        – unfiltered, no key
+  2. airplanes.live  – unfiltered, no key, non-commercial use, max 1 request/s
+  3. adsb.fi         – open data API, max 1 request/s
+"""
 from __future__ import annotations
 
 import math
 
 import requests
 
-API = "https://api.adsb.lol/v2/point/{lat}/{lon}/{radius}"
+SOURCES = [
+    ("adsb.lol", "https://api.adsb.lol/v2/point/{lat}/{lon}/{radius}"),
+    ("airplanes.live", "https://api.airplanes.live/v2/point/{lat}/{lon}/{radius}"),
+    ("adsb.fi", "https://opendata.adsb.fi/api/v2/lat/{lat}/lon/{lon}/dist/{radius}"),
+]
 HEADERS = {"User-Agent": "zrh-spotbot (private spotting alert bot)"}
+
+LAST_SOURCE = ""      # name of the source used in the last successful fetch
+LAST_ERRORS: list[str] = []
 
 
 def distance_nm(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -19,7 +33,7 @@ def distance_nm(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def normalise(ac: dict, ap_lat: float, ap_lon: float) -> dict | None:
-    """Turn one raw adsb.lol record into the fields the bot uses."""
+    """Turn one raw record into the fields the bot uses."""
     lat, lon = ac.get("lat"), ac.get("lon")
     if lat is None or lon is None:
         lastpos = ac.get("lastPosition") or {}
@@ -49,14 +63,30 @@ def normalise(ac: dict, ap_lat: float, ap_lon: float) -> dict | None:
     }
 
 
-def fetch(lat: float, lon: float, radius_nm: float, timeout: int = 20) -> list[dict]:
-    url = API.format(lat=lat, lon=lon, radius=int(radius_nm))
-    resp = requests.get(url, headers=HEADERS, timeout=timeout)
-    resp.raise_for_status()
-    data = resp.json()
+def _parse(data: dict, lat: float, lon: float) -> list[dict]:
     out = []
     for ac in data.get("ac") or data.get("aircraft") or []:
         n = normalise(ac, lat, lon)
         if n and n["hex"]:
             out.append(n)
     return out
+
+
+def fetch(lat: float, lon: float, radius_nm: float, timeout: int = 15) -> list[dict]:
+    """Tries each source in turn. Raises only if all of them fail."""
+    global LAST_SOURCE, LAST_ERRORS
+    LAST_SOURCE, LAST_ERRORS = "", []
+    for name, template in SOURCES:
+        url = template.format(lat=lat, lon=lon, radius=int(min(radius_nm, 250)))
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=timeout)
+            resp.raise_for_status()
+            data = resp.json()
+            if not isinstance(data, dict) or not any(k in data for k in ("ac", "aircraft")):
+                raise ValueError("unerwartete Antwort")
+            LAST_SOURCE = name
+            return _parse(data, lat, lon)
+        except (requests.RequestException, ValueError) as exc:
+            LAST_ERRORS.append(f"{name}: {type(exc).__name__}")
+            print(f"[adsb] {name} fehlgeschlagen ({type(exc).__name__}), versuche nächste Quelle")
+    raise RuntimeError("alle Quellen fehlgeschlagen – " + ", ".join(LAST_ERRORS))
