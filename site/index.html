@@ -3,117 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0f1a">
-<title>ZRH Spotbot</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<meta name="theme-color" content="#e9ecee">
+<title>Spotbot ZRH</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23ffc72c'/><path d='M8 16h13l-4-5h3l6 5-6 5h-3l4-5' fill='%23202428'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0f1a; --ink:#e8edf6; --mute:#8b97ad; --line:rgba(255,255,255,.08);
-    --card:rgba(255,255,255,.05); --amber:#ffb627; --red:#ff5a5f; --green:#3ddc97; --blue:#5aa9ff;
-    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --paper:#e9ecee;      /* Asphalt-hell, kühl */
+    --surface:#f7f8f9;
+    --ink:#202428;        /* Schrift */
+    --muted:#626a72;
+    --rule:#cfd4d8;
+    --sign:#ffc72c;       /* Rollweg-Schild gelb */
+    --stop:#c8102e;       /* Pflichtschild rot */
+    --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+    --body:"Barlow",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{
-    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink);
-    background:radial-gradient(1200px 600px at 80% -10%,#1b2a4a 0%,transparent 60%),
-               radial-gradient(900px 500px at -10% 110%,#2a1b3a 0%,transparent 55%),var(--bg);
-    min-height:100vh; padding-bottom:110px;
+  body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-underline-offset:2px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+  /* Kopf */
+  header{padding:max(20px,env(safe-area-inset-top)) 0 0}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font:700 26px/1 var(--cond);letter-spacing:.01em}
+  .brand .loc{background:var(--ink);color:var(--sign);padding:3px 7px 2px;border-radius:3px}
+  .reload{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px var(--body);
+    padding:7px 14px;border-radius:4px;cursor:pointer}
+  .reload:active{background:var(--ink);color:var(--paper)}
+  .reload[aria-busy=true]{opacity:.5}
+  .stamp{color:var(--muted);font-size:14px;margin:8px 0 0}
+
+  nav{position:sticky;top:0;z-index:5;background:var(--paper);margin-top:14px;border-bottom:1.5px solid var(--ink);display:flex;gap:22px}
+  nav button{border:0;background:none;padding:10px 0 9px;font:600 21px/1 var(--cond);color:var(--muted);cursor:pointer;
+    border-bottom:4px solid transparent;margin-bottom:-1.5px}
+  nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+  nav .n{font-weight:500;margin-left:3px}
+
+  .note{margin:16px 0 0;padding:10px 12px;border-left:4px solid var(--sign);background:var(--surface);font-size:14.5px;color:var(--muted)}
+  .note strong{color:var(--ink);font-weight:600}
+
+  section[hidden]{display:none}
+  h2{font:600 19px/1.2 var(--cond);margin:26px 0 12px;color:var(--ink)}
+  h2 .count{color:var(--muted);font-weight:500}
+
+  /* Treffer: grosses Foto, Kennzeichen wie auf dem Rumpf */
+  .hit{margin:0 0 30px}
+  .photo{position:relative;aspect-ratio:3/2;background:var(--rule);border-radius:4px;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:12px}
+  .credit{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .reg{font:700 46px/1 var(--cond);letter-spacing:.01em;margin:12px 0 2px}
+  .line{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .what{font-size:16.5px}
+  .where{font:600 17px/1.2 var(--cond);text-align:right;white-space:nowrap}
+  .where small{display:block;font:500 14px var(--body);color:var(--muted)}
+  .signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .sign{font:700 15px/1 var(--cond);letter-spacing:.02em;background:var(--sign);color:var(--ink);padding:5px 8px 4px;border-radius:2px}
+  .sign.stop{background:var(--stop);color:#fff}
+  .sign.info{background:var(--ink);color:var(--sign)}
+  .links{margin-top:9px;font-size:14.5px}
+
+  /* Übriger Verkehr: kompakte Zeilen */
+  .row{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
+  .row:last-child{border-bottom:1px solid var(--rule)}
+  .thumb{aspect-ratio:3/2;background:var(--rule);border-radius:3px;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .row .id{font:600 20px/1.1 var(--cond)}
+  .row .sub{font-size:14px;color:var(--muted);line-height:1.3}
+  .row .where{font-size:16px}
+
+  .empty{padding:22px 0;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  footer{margin:34px 0 60px;font-size:14px;color:var(--muted)}
+  footer p{margin:4px 0}
+  .ok::before,.bad::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  .ok::before{background:#2f9e5b} .bad::before{background:var(--stop)}
+
+  @media (min-width:640px){
+    .hit{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+    .reg{margin-top:0}
   }
-  .wrap{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 0}
-  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 18px}
-  h1{font-size:26px;letter-spacing:-.02em;margin:0;font-weight:750}
-  h1 span{color:var(--amber)}
-  .sub{color:var(--mute);font-size:13px;margin-top:2px}
-  button{font:inherit;color:inherit;cursor:pointer}
-  .refresh{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(14px);
-    border-radius:999px;padding:9px 14px;font-weight:600;white-space:nowrap}
-  .refresh:active{transform:scale(.97)}
-  .refresh.spin .ic{display:inline-block;animation:spin 1s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .banner{border:1px solid rgba(255,182,39,.35);background:rgba(255,182,39,.08);color:#ffd88a;
-    border-radius:14px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
-  section{display:none} section.on{display:block}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px 16px;margin-bottom:10px}
-  .card.hit{border-color:rgba(255,90,95,.45);background:linear-gradient(135deg,rgba(255,90,95,.12),rgba(255,255,255,.04))}
-  .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .type{font-weight:700;font-size:16px}
-  .desc{color:var(--mute);font-size:13px}
-  .id{font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;margin-top:4px;color:#cfd8e8}
-  .meta{font-family:var(--mono);font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .tag{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,90,95,.18);color:#ffb3b5}
-  .tag.soft{background:rgba(90,169,255,.15);color:#a9d0ff}
-  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
-  .empty{color:var(--mute);text-align:center;padding:28px 10px}
-  .h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:18px 4px 8px;font-weight:700}
-  .status{font-size:12.5px;color:var(--mute);margin-top:22px;line-height:1.7}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-  .ok{background:var(--green)} .bad{background:var(--red)}
-  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));
-    display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(20,26,40,.72);
-    border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-    box-shadow:0 10px 40px rgba(0,0,0,.45)}
-  nav button{border:0;background:transparent;padding:10px 16px;border-radius:999px;font-weight:650;color:var(--mute);font-size:14px;
-    display:inline-flex;align-items:center;white-space:nowrap}
-  nav button.on{background:rgba(255,255,255,.1);color:var(--ink)}
-  .badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center}
 </style>
 </head>
 <body>
+<header class="wrap">
+  <div class="top">
+    <div class="brand"><span class="loc">ZRH</span> Spotbot</div>
+    <button class="reload" id="reload">Neu laden</button>
+  </div>
+  <p class="stamp" id="stamp">Daten werden geladen.</p>
+</header>
+
 <div class="wrap">
-  <header>
-    <div>
-      <h1>ZRH <span>Spotbot</span></h1>
-      <div class="sub" id="updated">Lade Daten …</div>
-    </div>
-    <button class="refresh" id="refresh" title="Live-Daten neu laden"><span class="ic">↻</span> Aktualisieren</button>
-  </header>
-  <div id="banner"></div>
-
-  <section id="tab-live" class="on"></section>
-  <section id="tab-plan"></section>
-  <section id="tab-alerts"></section>
-
-  <div class="status" id="status"></div>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="live">Jetzt<span class="n" id="n-live"></span></button>
+    <button role="tab" aria-selected="false" data-tab="plan">Flugplan<span class="n" id="n-plan"></span></button>
+    <button role="tab" aria-selected="false" data-tab="sent">Gemeldet<span class="n" id="n-sent"></span></button>
+  </nav>
+  <div id="note"></div>
+  <section id="tab-live"></section>
+  <section id="tab-plan" hidden></section>
+  <section id="tab-sent" hidden></section>
+  <footer id="foot"></footer>
 </div>
-
-<nav>
-  <button data-tab="live" class="on">Live<span id="b-live"></span></button>
-  <button data-tab="plan">Flugplan<span id="b-plan"></span></button>
-  <button data-tab="alerts">Alarme<span id="b-alerts"></span></button>
-</nav>
 
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let DATA = null, liveSource = "Bot";
+let DATA = null, liveNote = "";
 
-// ── Tabs ──────────────────────────────────────────────────────────
+/* ── Tabs ─────────────────────────────────────────── */
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "tab-" + b.dataset.tab));
-  window.scrollTo({top: 0, behavior: "smooth"});
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== "tab-" + b.dataset.tab);
 });
 
-// ── Same rules as the bot (spotbot/rules.py), for the live refresh in the browser ──
-const EMERGENCY = {"7700":"Notfall (7700)","7600":"Funkausfall (7600)","7500":"Entführung (7500)"};
-function distNm(a, b, c, d){
-  const r = Math.PI/180, x = Math.sin((c-a)*r/2)**2 + Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;
-  return 2*3440.065*Math.asin(Math.sqrt(x));
+/* ── Fotos von planespotters.net (mit Namensnennung, wie verlangt) ── */
+const photoCache = new Map(), photoQueue = [];
+let photoBusy = 0;
+function loadPhoto(hex, reg){
+  const key = (hex || "") + "|" + (reg || "");
+  if (!photoCache.has(key)) photoCache.set(key, new Promise(res => { photoQueue.push({hex, reg, res}); pumpPhotos(); }));
+  return photoCache.get(key);
 }
+async function pumpPhotos(){
+  while (photoBusy < 2 && photoQueue.length){
+    const job = photoQueue.shift(); photoBusy++;
+    fetchPhoto(job.hex, job.reg).then(job.res).finally(() => { photoBusy--; pumpPhotos(); });
+  }
+}
+async function fetchPhoto(hex, reg){
+  const urls = [];
+  if (hex) urls.push("https://api.planespotters.net/pub/photos/hex/" + encodeURIComponent(hex));
+  if (reg) urls.push("https://api.planespotters.net/pub/photos/reg/" + encodeURIComponent(reg));
+  for (const u of urls){
+    try {
+      const r = await fetch(u); if (!r.ok) continue;
+      const p = (await r.json()).photos?.[0];
+      if (p) return {small: p.thumbnail?.src, large: (p.thumbnail_large || p.thumbnail)?.src, link: p.link, by: p.photographer};
+    } catch (e) {}
+  }
+  return null;
+}
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  observer.unobserve(e.target);
+  const el = e.target, big = el.dataset.size === "large";
+  loadPhoto(el.dataset.hex, el.dataset.reg).then(p => {
+    if (!p) { if (big) el.innerHTML = `<div class="none">Für dieses Flugzeug gibt es auf Planespotters noch kein Foto.</div>`; return; }
+    el.innerHTML = `<img src="${esc(big ? p.large : p.small)}" alt="Foto von ${esc(el.dataset.reg || el.dataset.hex)}" loading="lazy">`;
+    const credit = el.parentElement.querySelector(".credit");
+    if (credit) credit.innerHTML = `Foto: <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.by)} / Planespotters.net</a>`;
+  });
+}), {rootMargin: "300px"});
+function watchPhotos(root){ root.querySelectorAll("[data-photo]").forEach(el => observer.observe(el)); }
+
+/* ── Gleiche Regeln wie der Bot (spotbot/rules.py) für "Neu laden" ── */
+const EMERGENCY = {"7700":"Notfall 7700","7600":"Funkausfall 7600","7500":"Entführung 7500"};
+function distNm(a,b,c,d){ const r=Math.PI/180, x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2; return 2*3440.065*Math.asin(Math.sqrt(x)); }
 function normalise(ac, ap){
   const lat = ac.lat ?? ac.lastPosition?.lat, lon = ac.lon ?? ac.lastPosition?.lon;
   if (lat == null || lon == null) return null;
   const ground = ac.alt_baro === "ground";
-  return { hex:(ac.hex||"").toLowerCase().replace("~",""), callsign:(ac.flight||"").trim().toUpperCase(),
-    reg:(ac.r||"").toUpperCase(), type:(ac.t||"").toUpperCase(), desc:ac.desc||"", operator:ac.ownOp||"",
-    alt_ft: ground ? 0 : (typeof ac.alt_baro === "number" ? ac.alt_baro : ac.alt_geom), on_ground: ground,
-    vrate: ac.baro_rate ?? ac.geom_rate, squawk: ac.squawk||"", military: !!((ac.dbFlags||0) & 1),
-    dist_nm: Math.round(distNm(ap.lat, ap.lon, lat, lon)*10)/10 };
+  return {hex:(ac.hex||"").toLowerCase().replace("~",""), callsign:(ac.flight||"").trim().toUpperCase(), reg:(ac.r||"").toUpperCase(),
+    type:(ac.t||"").toUpperCase(), desc:ac.desc||"", operator:ac.ownOp||"", on_ground:ground,
+    alt_ft: ground ? 0 : (typeof ac.alt_baro === "number" ? ac.alt_baro : ac.alt_geom), vrate: ac.baro_rate ?? ac.geom_rate,
+    squawk: ac.squawk||"", military: !!((ac.dbFlags||0)&1), dist_nm: Math.round(distNm(ap.lat,ap.lon,lat,lon)*10)/10};
 }
-function reasons(ac, R){
+function reasonsFor(ac, R){
   if (ac.dist_nm > R.alert_radius_nm) return [];
   const low = ac.on_ground || (typeof ac.alt_ft === "number" && ac.alt_ft <= R.max_alt_ft), out = [];
   if (R.emergency_squawks && EMERGENCY[ac.squawk]) out.push(EMERGENCY[ac.squawk]);
@@ -122,100 +184,118 @@ function reasons(ac, R){
   if (ac.reg && R.registrations.includes(ac.reg.replace("-",""))) out.push("Watchlist-Kennzeichen");
   if (ac.type && R.rare_types.includes(ac.type)) out.push("Seltener Typ");
   const p = R.callsign_prefixes.find(p => ac.callsign.startsWith(p)); if (p) out.push("Callsign " + p);
-  if (R.known_types && ac.type && !R.known_types.includes(ac.type)) out.push("Erstbesuch (Typ noch nie gesehen)");
+  if (R.known_types && ac.type && !R.known_types.includes(ac.type)) out.push("Erstbesuch");
   return out;
 }
 
-// ── Rendering ─────────────────────────────────────────────────────
-const fmtAlt = a => a.on_ground ? "am Boden" : (typeof a.alt_ft === "number" ? a.alt_ft.toLocaleString("de-CH") + " ft" : "–");
-const trend = a => (a.on_ground || typeof a.vrate !== "number") ? "" : a.vrate < -300 ? " ↓" : a.vrate > 300 ? " ↑" : "";
-const tags = (rs, soft) => rs && rs.length ? `<div class="tags">${rs.map(r => `<span class="tag${soft?" soft":""}">${esc(r)}</span>`).join("")}</div>` : "";
-const timeOf = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}); };
-const dayTime = iso => { const d = new Date(iso); if (isNaN(d)) return "";
-  const today = new Date().toDateString() === d.toDateString();
-  return (today ? "heute " : d.toLocaleDateString("de-CH",{weekday:"short",day:"2-digit",month:"2-digit"}) + " ") + timeOf(iso); };
-const badge = (id, n) => $(id).innerHTML = n ? `<span class="badge">${n}</span>` : "";
+/* ── Darstellung ───────────────────────────────────── */
+const nf = n => n.toLocaleString("de-CH");
+const alt = a => a.on_ground ? "am Boden" : typeof a.alt_ft === "number" ? nf(a.alt_ft) + " ft" : "Höhe unbekannt";
+const trend = a => a.on_ground || typeof a.vrate !== "number" ? "" : a.vrate < -300 ? ", sinkt" : a.vrate > 300 ? ", steigt" : "";
+const clock = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}); };
+const when = iso => { const d = new Date(iso); if (isNaN(d)) return "";
+  return (new Date().toDateString() === d.toDateString() ? "heute " : d.toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"}) + " ") + clock(iso); };
+const signCls = r => /Notfall|Funkausfall|Entführung|Militär/.test(r) ? "sign stop" : "sign";
+const signs = (rs, extra) => `<div class="signs">${(rs||[]).map(r => `<span class="${signCls(r)}">${esc(r.replace(" (Typ noch nie gesehen)",""))}</span>`).join("")}${extra||""}</div>`;
+const name = a => [a.desc || a.type || "Typ unbekannt", a.operator].filter(Boolean).join(", ");
+const photoBox = (hex, reg, size) => `<div class="${size === "large" ? "photo" : "thumb"}" data-photo data-size="${size}" data-hex="${esc(hex||"")}" data-reg="${esc(reg||"")}"></div>`;
+
+function hitCard(a){
+  return `<article class="hit">
+    <div>${photoBox(a.hex, a.reg, "large")}<div class="credit"></div></div>
+    <div>
+      <div class="reg">${esc(a.reg || a.callsign || a.hex.toUpperCase())}</div>
+      <div class="line"><div class="what">${esc(name(a))}${a.callsign && a.reg ? `<br><span style="color:var(--muted)">Flug ${esc(a.callsign)}</span>` : ""}</div>
+        <div class="where">${a.dist_nm} NM<small>${alt(a)}${trend(a)}</small></div></div>
+      ${signs(a.reasons)}
+      <div class="links"><a href="https://globe.adsb.lol/?icao=${esc(a.hex)}" target="_blank" rel="noopener">Auf der Karte verfolgen</a></div>
+    </div></article>`;
+}
+function trafficRow(a){
+  return `<div class="row">${photoBox(a.hex, a.reg, "small")}
+    <div><div class="id">${esc(a.reg || a.callsign || a.hex.toUpperCase())}</div>
+      <div class="sub">${esc(a.type || "Typ unbekannt")}${a.callsign && a.reg ? " " + esc(a.callsign) : ""}</div></div>
+    <a class="where" href="https://globe.adsb.lol/?icao=${esc(a.hex)}" target="_blank" rel="noopener" style="text-decoration:none">${a.dist_nm} NM<small>${alt(a)}${trend(a)}</small></a></div>`;
+}
 
 function renderLive(list){
   const hits = list.filter(a => a.reasons.length), rest = list.filter(a => !a.reasons.length);
-  const card = a => `<div class="card${a.reasons.length?" hit":""}">
-      <div class="row"><div><div class="type">${esc(a.type || "Typ ?")}</div><div class="desc">${esc(a.desc || a.operator || "")}</div></div>
-      <div class="meta">${a.dist_nm} NM<br>${fmtAlt(a)}${trend(a)}</div></div>
-      <div class="id">${[a.reg, a.callsign].filter(Boolean).map(esc).join(" · ") || esc(a.hex.toUpperCase())}
-        · <a href="https://globe.adsb.lol/?icao=${esc(a.hex)}" target="_blank" rel="noopener">Karte</a></div>
-      ${tags(a.reasons)}</div>`;
+  const R = DATA.rules;
   $("#tab-live").innerHTML =
-    `<div class="h2">Interessant gerade (${hits.length})</div>` +
-    (hits.length ? hits.map(card).join("") : `<div class="card empty">Im Moment nichts Spezielles in der Nähe.</div>`) +
-    `<div class="h2">Übriger Verkehr unter ${DATA.rules.max_alt_ft.toLocaleString("de-CH")} ft · ${DATA.rules.alert_radius_nm} NM</div>` +
-    (rest.length ? rest.slice(0, 40).map(card).join("") : `<div class="card empty">Keine Flugzeuge.</div>`);
-  badge("#b-live", hits.length);
+    `<h2>Speziell in der Nähe <span class="count">${hits.length}</span></h2>` +
+    (hits.length ? hits.map(hitCard).join("") : `<p class="empty">Gerade nichts von deiner Liste unterwegs. Sobald etwas kommt, bekommst du eine WhatsApp.</p>`) +
+    `<h2>Übriger Verkehr bis ${R.alert_radius_nm} NM, unter ${nf(R.max_alt_ft)} ft <span class="count">${rest.length}</span></h2>` +
+    (rest.length ? rest.slice(0, 40).map(trafficRow).join("") : `<p class="empty">Keine Flugzeuge in diesem Bereich.</p>`);
+  $("#n-live").textContent = hits.length ? ` ${hits.length}` : "";
+  watchPhotos($("#tab-live"));
 }
 
 function renderPlan(list){
-  const card = f => `<div class="card${f.reasons.length?" hit":""}">
-      <div class="row"><div><div class="type">${f.direction==="arr"?"🛬":"🛫"} ${esc(f.flight || "–")}</div>
-        <div class="desc">${esc(f.airline)}${f.place ? (f.direction==="arr"?" · aus ":" · nach ")+esc(f.place) : ""}</div></div>
-      <div class="meta">${esc(f.scheduled_fmt)}${f.expected_fmt && f.expected_fmt!==f.scheduled_fmt ? "<br>erw. "+esc(f.expected_fmt) : ""}</div></div>
-      <div class="id">${[f.type, f.reg].filter(Boolean).map(esc).join(" · ") || "Typ unbekannt"}</div>
-      ${f.reasons.length ? tags(f.reasons) : tags(["Nicht-Linienflug"], true)}</div>`;
+  if (!(DATA.status.zrh || "").startsWith("ok")) {
+    $("#tab-plan").innerHTML = `<h2>Flugplan</h2><p class="empty">Der Flughafen Zürich lässt den Bot den Flugplan im Moment nicht abrufen. Die Live-Alarme laufen trotzdem.</p>`;
+    $("#n-plan").textContent = ""; return;
+  }
+  const card = f => `<div class="row">${photoBox("", f.reg, "small")}
+    <div><div class="id">${esc(f.flight || "Flug")}</div>
+      <div class="sub">${f.direction === "arr" ? "Ankunft" : "Abflug"}${f.place ? (f.direction === "arr" ? " aus " : " nach ") + esc(f.place) : ""}<br>${esc([f.type, f.reg, f.airline].filter(Boolean).join(", "))}</div>
+      ${f.reasons.length ? signs(f.reasons) : ""}</div>
+    <div class="where">${esc(f.scheduled_fmt)}${f.expected_fmt && f.expected_fmt !== f.scheduled_fmt ? `<small>erwartet ${esc(f.expected_fmt)}</small>` : ""}</div></div>`;
   const hits = list.filter(f => f.reasons.length), other = list.filter(f => !f.reasons.length);
-  const ok = (DATA.status.zrh || "").startsWith("ok");
-  $("#tab-plan").innerHTML = !ok
-    ? `<div class="card empty">Flughafen-Daten gerade nicht verfügbar.<br><small>${esc(DATA.status.zrh || "")}</small></div>`
-    : `<div class="h2">Specials im Flugplan (${hits.length})</div>` +
-      (hits.length ? hits.map(card).join("") : `<div class="card empty">Keine Treffer aus deiner Watchlist.</div>`) +
-      `<div class="h2">Nicht-Linienflüge (${other.length})</div>` +
-      (other.length ? other.map(card).join("") : `<div class="card empty">Keine.</div>`);
-  badge("#b-plan", hits.length);
+  $("#tab-plan").innerHTML =
+    `<h2>Von deiner Liste <span class="count">${hits.length}</span></h2>` + (hits.length ? hits.map(card).join("") : `<p class="empty">Im Flugplan steht nichts von deiner Liste.</p>`) +
+    `<h2>Nicht-Linienflüge <span class="count">${other.length}</span></h2>` + (other.length ? other.map(card).join("") : `<p class="empty">Keine.</p>`);
+  $("#n-plan").textContent = hits.length ? ` ${hits.length}` : "";
+  watchPhotos($("#tab-plan"));
 }
 
-function renderAlerts(list){
-  $("#tab-alerts").innerHTML = `<div class="h2">Gesendete Alarme · letzte 48 h</div>` + (list.length
-    ? list.map(r => `<div class="card"><div class="row"><div><div class="type">${esc(r.title)}</div>
-        <div class="desc">${esc(r.detail || "")}</div></div><div class="meta">${dayTime(r.time)}<br>${esc(r.source)}</div></div>
-        ${r.link ? `<div class="id"><a href="${esc(r.link)}" target="_blank" rel="noopener">Auf Karte zeigen</a></div>` : ""}
-        ${tags(r.reasons)}</div>`).join("")
-    : `<div class="card empty">Noch keine Alarme.</div>`);
-  badge("#b-alerts", 0);
+function renderSent(list){
+  $("#tab-sent").innerHTML = `<h2>Per WhatsApp gemeldet, letzte 48 Stunden <span class="count">${list.length}</span></h2>` + (list.length
+    ? list.map(r => `<div class="row">${photoBox((r.link || "").split("icao=")[1] || "", "", "small")}
+        <div><div class="id">${esc(r.title.replaceAll(" · ", "  "))}</div><div class="sub">${esc(r.detail || "")}</div>${signs(r.reasons)}</div>
+        <div class="where">${esc(when(r.time))}<small>${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Karte</a>` : esc(r.source)}</small></div></div>`).join("")
+    : `<p class="empty">Noch keine Meldungen. Hier erscheint alles, was dir der Bot geschickt hat.</p>`);
+  watchPhotos($("#tab-sent"));
 }
 
 function render(){
-  $("#updated").textContent = `Bot-Lauf ${dayTime(DATA.generated)} · Live: ${liveSource}`;
-  $("#banner").innerHTML = DATA.learning_until
-    ? `<div class="banner">Lernphase bis ${new Date(DATA.learning_until).toLocaleDateString("de-CH")}: Der Bot merkt sich, welche Typen normal sind. „Erstbesuch“-Alarme starten danach.</div>` : "";
-  renderLive(DATA.live); renderPlan(DATA.schedule); renderAlerts(DATA.recent);
-  const s = DATA.status, line = (n, v) => v ? `<div><span class="dot ${String(v).startsWith("ok")||v==="gesendet"?"ok":"bad"}"></span>${n}: ${esc(v)}</div>` : "";
-  $("#status").innerHTML = line("adsb.lol", s.adsb) + line("Flughafen ZRH", s.zrh) + line("WhatsApp", s.whatsapp) +
-    `<div style="margin-top:6px">Live-Daten: <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL)</div>`;
+  $("#stamp").textContent = `Letzter Bot-Lauf ${when(DATA.generated)}. ${liveNote}`;
+  $("#note").innerHTML = DATA.learning_until
+    ? `<p class="note"><strong>Lernphase bis ${new Date(DATA.learning_until).toLocaleDateString("de-CH")}.</strong> Bis dann merkt sich der Bot, welche Typen in Zürich normal sind. Danach meldet er auch Erstbesuche.</p>` : "";
+  renderLive(DATA.live); renderPlan(DATA.schedule); renderSent(DATA.recent);
+  const s = DATA.status, line = (n, v, good) => v ? `<p class="${good ? "ok" : "bad"}">${n}: ${esc(v)}</p>` : "";
+  $("#foot").innerHTML =
+    line("Live-Daten (adsb.lol)", s.adsb, String(s.adsb).startsWith("ok")) +
+    line("Flugplan Flughafen Zürich", s.zrh, String(s.zrh).startsWith("ok")) +
+    line("WhatsApp", s.whatsapp, s.whatsapp === "gesendet") +
+    `<p style="margin-top:12px">Positionen von <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL), Fotos von <a href="https://www.planespotters.net" target="_blank" rel="noopener">Planespotters.net</a>.</p>`;
 }
 
 async function loadData(){
   const r = await fetch("data.json?" + Date.now(), {cache: "no-store"});
-  DATA = await r.json(); liveSource = "Bot"; render();
+  DATA = await r.json();
 }
-
-async function liveRefresh(){
-  const btn = $("#refresh"); btn.classList.add("spin");
+async function refresh(){
+  const btn = $("#reload"); btn.setAttribute("aria-busy", "true");
   try {
-    await loadData();
-    const R = DATA.rules, ap = DATA.airport;
-    const r = await fetch(`https://api.adsb.lol/v2/point/${ap.lat}/${ap.lon}/${Math.round(R.query_radius_nm)}`);
-    if (!r.ok) throw new Error(r.status);
-    const raw = (await r.json()).ac || [];
-    const list = raw.map(a => normalise(a, ap)).filter(Boolean).map(a => ({...a, reasons: reasons(a, R)}))
-      .filter(a => a.dist_nm <= R.alert_radius_nm &&
-        (a.on_ground || (typeof a.alt_ft === "number" && a.alt_ft <= R.max_alt_ft) || a.reasons.length))
-      .sort((a, b) => (!a.reasons.length - !b.reasons.length) || a.dist_nm - b.dist_nm);
-    DATA.live = list; liveSource = "direkt " + new Date().toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}); render();
+    await loadData(); liveNote = "";
+    try {
+      const R = DATA.rules, ap = DATA.airport;
+      const r = await fetch(`https://api.adsb.lol/v2/point/${ap.lat}/${ap.lon}/${Math.round(R.query_radius_nm)}`);
+      if (!r.ok) throw 0;
+      DATA.live = ((await r.json()).ac || []).map(a => normalise(a, ap)).filter(Boolean)
+        .map(a => ({...a, reasons: reasonsFor(a, R)}))
+        .filter(a => a.dist_nm <= R.alert_radius_nm && (a.on_ground || (typeof a.alt_ft === "number" && a.alt_ft <= R.max_alt_ft) || a.reasons.length))
+        .sort((a, b) => (!a.reasons.length - !b.reasons.length) || a.dist_nm - b.dist_nm);
+      liveNote = `Positionen live um ${clock(new Date().toISOString())}.`;
+    } catch (e) { liveNote = "Positionen vom letzten Bot-Lauf."; }
+    render();
   } catch (e) {
-    liveSource = "Bot (Direktabfrage nicht möglich)"; if (DATA) render();
-  } finally { btn.classList.remove("spin"); }
+    $("#stamp").textContent = "Die Daten konnten nicht geladen werden. Versuch es gleich nochmals.";
+  } finally { btn.removeAttribute("aria-busy"); }
 }
-
-$("#refresh").onclick = liveRefresh;
-liveRefresh();
-setInterval(liveRefresh, 60000);
+$("#reload").onclick = refresh;
+refresh();
+setInterval(refresh, 60000);
 </script>
 </body>
 </html>
