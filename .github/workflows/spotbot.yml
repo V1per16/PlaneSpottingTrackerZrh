@@ -2,8 +2,8 @@ name: ZRH Spotbot
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
-  workflow_dispatch:
+    - cron: "*/30 * * * *"   # alle 10 Minuten (GitHub startet manchmal ein paar Minuten später)
+  workflow_dispatch:          # "Run workflow"-Knopf für manuelle Läufe
   push:
     branches: [main]
     paths: ["watchlist.yaml", "site/**", "spotbot/**"]
@@ -25,9 +25,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -53,9 +53,18 @@ jobs:
             git push
           fi
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      # GitHub findet das Website-Paket manchmal nicht sofort -> kurz warten, nochmals versuchen
+      - name: Kurz warten (nur falls das Veröffentlichen nicht geklappt hat)
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - name: Website nochmals veröffentlichen
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
