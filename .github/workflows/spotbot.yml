@@ -2,7 +2,7 @@ name: ZRH Spotbot
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # alle 10 Minuten (GitHub startet manchmal ein paar Minuten später)
+    - cron: "*/30 * * * *"   # Reserve – den Takt gibt cron-job.org vor
   workflow_dispatch:          # "Run workflow"-Knopf für manuelle Läufe
   push:
     branches: [main]
@@ -34,6 +34,15 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Logbuch holen
+        run: |
+          mkdir -p logbook
+          if git fetch --depth=1 origin logbook 2>/dev/null; then
+            git show FETCH_HEAD:logbook.json > logbook/logbook.json && echo "Logbuch geladen"
+          else
+            echo "Noch kein Logbuch – wird neu angelegt"
+          fi
+
       - name: Bot ausführen
         env:
           CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
@@ -42,10 +51,19 @@ jobs:
           mkdir -p state
           python -m spotbot.main
 
-      - name: Zustand speichern (nur wenn sich etwas geändert hat)
+      # Das Logbuch liegt im Branch "logbook" und wird jedes Mal überschrieben,
+      # damit es nicht hunderte Commits im main-Branch gibt.
+      - name: Logbuch speichern
         run: |
           git config user.name "zrh-spotbot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w logbook/logbook.json)
+          tree=$(printf '100644 blob %s\tlogbook.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Logbuch $(date -u '+%Y-%m-%d %H:%M')")
+          git push -f origin "$commit:refs/heads/logbook"
+
+      - name: Zustand speichern (nur wenn sich etwas geändert hat)
+        run: |
           git add state/
           if ! git diff --cached --quiet; then
             git commit -m "Spotbot: Zustand aktualisiert"
