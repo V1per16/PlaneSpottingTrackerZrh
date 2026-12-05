@@ -26,16 +26,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "17.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fb9",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-03T14:01:23+01:00",
-   "title": "PC7 · A-931 · A931"
-  },
-  {
    "detail": "31.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fb1",
    "reasons": [
@@ -342,6 +332,7 @@
   "LJ60": "2026-12-03",
   "MCR1": "2026-12-05",
   "MT": "2026-12-05",
+  "NG5": "2026-12-05",
   "P180": "2026-12-04",
   "P208": "2026-12-03",
   "P28A": "2026-12-03",
