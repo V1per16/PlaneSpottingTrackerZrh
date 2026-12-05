@@ -26,16 +26,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f9d",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-03T13:31:06+01:00",
-   "title": "AS32 · T-322 · TESTR81"
-  },
-  {
    "detail": "38.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fa7",
    "reasons": [
@@ -312,6 +302,7 @@
   "CRJX": "2026-12-03",
   "DA40": "2026-12-04",
   "DA42": "2026-12-03",
+  "DA62": "2026-12-05",
   "DH8D": "2026-12-03",
   "DHC6": "2026-12-03",
   "DR40": "2026-12-03",
