@@ -26,16 +26,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fd9",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-03T11:50:57+01:00",
-   "title": "AS32 · T-340 · T340"
-  },
-  {
    "detail": "39.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f9d",
    "reasons": [
@@ -255,6 +245,7 @@
   "A35K": "2026-12-03",
   "A388": "2026-12-03",
   "AC11": "2026-12-03",
+  "AEST": "2026-12-05",
   "AS32": "2026-12-03",
   "AS50": "2026-12-03",
   "AT45": "2026-12-03",
