@@ -26,16 +26,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "38.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fa7",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-03T13:50:49+01:00",
-   "title": "AS32 · T-312 · HOVER51"
-  },
-  {
    "detail": "17.3 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fb9",
    "reasons": [
@@ -377,6 +367,7 @@
   "SIRA": "2026-12-03",
   "SW3": "2026-12-05",
   "SW4": "2026-12-04",
+  "TB20": "2026-12-05",
   "TBM7": "2026-12-04",
   "TBM9": "2026-12-03",
   "TWEN": "2026-12-05",
