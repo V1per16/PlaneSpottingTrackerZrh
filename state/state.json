@@ -16,18 +16,7 @@
  },
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
- "recent": [
-  {
-   "detail": "36.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=440bc7",
-   "reasons": [
-    "Seltener Typ"
-   ],
-   "source": "Live",
-   "time": "2026-12-04T21:31:04+01:00",
-   "title": "B752 · OE-LNK · BCS6RN"
-  }
- ],
+ "recent": [],
  "types_seen": {
   "A124": "2026-12-03",
   "A139": "2026-12-05",
