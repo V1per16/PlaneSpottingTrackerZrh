@@ -26,16 +26,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "5.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f43",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-04T09:01:21+01:00",
-   "title": "CL60 · T-752 · SUI556"
-  },
-  {
    "detail": "30.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fbe",
    "reasons": [
