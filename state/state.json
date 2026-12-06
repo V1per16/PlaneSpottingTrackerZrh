@@ -26,26 +26,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "22.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f5a",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-04T08:31:03+01:00",
-   "title": "PC21 · A-108 · PEG21"
-  },
-  {
-   "detail": "19.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fba",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-04T08:31:03+01:00",
-   "title": "PC7 · A-930 · A930"
-  },
-  {
    "detail": "5.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f43",
    "reasons": [
