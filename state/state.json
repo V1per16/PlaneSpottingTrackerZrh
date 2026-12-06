@@ -26,26 +26,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "30.9 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fbe",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-04T10:40:52+01:00",
-   "title": "PC7 · A-925 · A925"
-  },
-  {
-   "detail": "27.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fdc",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-04T10:40:52+01:00",
-   "title": "AS32 · T-337 · T337"
-  },
-  {
    "detail": "33.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fa8",
    "reasons": [
@@ -148,6 +128,7 @@
   "A388": "2026-12-03",
   "AC11": "2026-12-03",
   "AEST": "2026-12-05",
+  "ALO3": "2026-12-06",
   "AS32": "2026-12-03",
   "AS50": "2026-12-03",
   "AT45": "2026-12-03",
