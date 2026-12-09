@@ -31,16 +31,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "28.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fb6",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-07T15:31:07+01:00",
-   "title": "PC7 · A-934 · A934"
-  },
-  {
    "detail": "35.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=440bc3",
    "reasons": [
