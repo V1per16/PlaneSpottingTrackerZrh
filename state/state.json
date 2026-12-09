@@ -32,16 +32,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "35.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=440bc3",
-   "reasons": [
-    "Seltener Typ"
-   ],
-   "source": "Live",
-   "time": "2026-12-07T21:40:44+01:00",
-   "title": "B752 · OE-LNF · BCS6RN"
-  },
-  {
    "detail": "5.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f43",
    "reasons": [
