@@ -22,6 +22,7 @@
   "live:4b7fba:2026-12-08": "2026-12-08T10:20:54+01:00",
   "live:4b7fba:2026-12-09": "2026-12-09T09:50:52+01:00",
   "live:4b7fbd:2026-12-09": "2026-12-09T08:50:49+01:00",
+  "live:4b7fbd:2026-12-10": "2026-12-10T10:31:08+01:00",
   "live:4b7fbe:2026-12-10": "2026-12-10T08:01:23+01:00",
   "live:4b7fce:2026-12-10": "2026-12-10T10:10:48+01:00",
   "live:4b7fcf:2026-12-10": "2026-12-10T09:50:56+01:00",
@@ -38,26 +39,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "9.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fba",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-08T10:20:54+01:00",
-   "title": "PC7 · A-930 · A930"
-  },
-  {
-   "detail": "5.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fa7",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-08T10:31:03+01:00",
-   "title": "AS32 · T-312 · T312"
-  },
   {
    "detail": "5.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f67",
@@ -307,6 +288,16 @@
    "source": "Live",
    "time": "2026-12-10T10:20:51+01:00",
    "title": "AS32 · T-322 · TESTR81"
+  },
+  {
+   "detail": "8.5 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b7fbd",
+   "reasons": [
+    "Militär"
+   ],
+   "source": "Live",
+   "time": "2026-12-10T10:31:08+01:00",
+   "title": "PC7 · A-927 · A927"
   }
  ],
  "types_seen": {
@@ -352,6 +343,7 @@
   "B407": "2026-12-03",
   "B429": "2026-12-03",
   "B505": "2026-12-03",
+  "B733": "2026-12-10",
   "B734": "2026-12-03",
   "B735": "2026-12-05",
   "B736": "2026-12-09",
