@@ -48,16 +48,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "22.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fe0",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-08T15:01:18+01:00",
-   "title": "AS32 · T-333 · T333"
-  },
-  {
    "detail": "5.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f44",
    "reasons": [
