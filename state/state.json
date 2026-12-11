@@ -56,16 +56,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "24.9 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fda",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-09T10:31:21+01:00",
-   "title": "AS32 · T-339 · T339"
-  },
-  {
    "detail": "21.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fb9",
    "reasons": [
