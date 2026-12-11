@@ -58,16 +58,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "21.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fae",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-09T13:31:02+01:00",
-   "title": "PC21 · A-101 · PEG11"
-  },
-  {
    "detail": "24.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f9d",
    "reasons": [
@@ -621,6 +611,7 @@
   "GLF5": "2026-12-03",
   "GLF6": "2026-12-03",
   "GLID": "2026-12-06",
+  "GLIM": "2026-12-11",
   "GND": "2026-12-03",
   "H25B": "2026-12-03",
   "HA4T": "2026-12-07",
