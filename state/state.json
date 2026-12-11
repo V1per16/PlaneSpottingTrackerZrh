@@ -33,11 +33,13 @@
   "live:4b7fc0:2026-12-11": "2026-12-11T09:20:46+01:00",
   "live:4b7fc6:2026-12-10": "2026-12-10T13:31:16+01:00",
   "live:4b7fc8:2026-12-10": "2026-12-10T17:50:51+01:00",
+  "live:4b7fca:2026-12-11": "2026-12-11T09:50:56+01:00",
   "live:4b7fce:2026-12-10": "2026-12-10T10:10:48+01:00",
   "live:4b7fcf:2026-12-10": "2026-12-10T09:50:56+01:00",
   "live:4b7fd0:2026-12-10": "2026-12-10T15:31:13+01:00",
   "live:4b7fd1:2026-12-10": "2026-12-10T14:31:11+01:00",
   "live:4b7fd9:2026-12-10": "2026-12-10T14:20:57+01:00",
+  "live:4b7fd9:2026-12-11": "2026-12-11T09:50:56+01:00",
   "live:4b7fda:2026-12-09": "2026-12-09T10:31:21+01:00",
   "live:4b7fdc:2026-12-08": "2026-12-08T14:01:32+01:00",
   "live:4b7fdc:2026-12-09": "2026-12-09T10:01:19+01:00",
@@ -53,36 +55,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "24.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fac",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-09T09:40:59+01:00",
-   "title": "PC21 · A-103 · TES91"
-  },
-  {
-   "detail": "8.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f43",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-09T09:50:52+01:00",
-   "title": "CL60 · T-752 · SUI752"
-  },
-  {
-   "detail": "20.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fba",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-09T09:50:52+01:00",
-   "title": "PC7 · A-930 · A930"
-  },
   {
    "detail": "8.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fdc",
@@ -442,6 +414,26 @@
    "source": "Live",
    "time": "2026-12-11T09:20:46+01:00",
    "title": "EC35 · T-370 · PANDA11"
+  },
+  {
+   "detail": "25.1 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b7fca",
+   "reasons": [
+    "Militär"
+   ],
+   "source": "Live",
+   "time": "2026-12-11T09:50:56+01:00",
+   "title": "EC35 · T-360 · T360"
+  },
+  {
+   "detail": "26.2 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b7fd9",
+   "reasons": [
+    "Militär"
+   ],
+   "source": "Live",
+   "time": "2026-12-11T09:50:56+01:00",
+   "title": "AS32 · T-340 · TESTR31"
   }
  ],
  "types_seen": {
