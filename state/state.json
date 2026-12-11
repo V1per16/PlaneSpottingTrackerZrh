@@ -60,16 +60,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "3.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=5083a3",
-   "reasons": [
-    "Seltener Typ"
-   ],
-   "source": "Live",
-   "time": "2026-12-09T17:50:52+01:00",
-   "title": "AN26 · UR-CQE · VKA906"
-  },
-  {
    "detail": "16.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fbe",
    "reasons": [
