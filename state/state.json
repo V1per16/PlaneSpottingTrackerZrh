@@ -87,16 +87,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "32.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=a8cac3",
-   "reasons": [
-    "Selten (an 1 von 8 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T16:31:09+01:00",
-   "title": "PA46 · N666CP · N666CP"
-  },
-  {
    "detail": "0.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=440ab8",
    "reasons": [
