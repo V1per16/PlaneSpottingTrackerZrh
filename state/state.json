@@ -20,6 +20,7 @@
   "live:4b301c:2026-12-12": "2026-12-12T09:10:49+01:00",
   "live:4b3021:2026-12-12": "2026-12-12T10:40:51+01:00",
   "live:4b3037:2026-12-12": "2026-12-12T10:01:36+01:00",
+  "live:4b303a:2026-12-12": "2026-12-12T11:31:03+01:00",
   "live:4b4156:2026-12-12": "2026-12-12T10:10:51+01:00",
   "live:4b4430:2026-12-11": "2026-12-11T16:10:51+01:00",
   "live:4b4476:2026-12-12": "2026-12-12T11:01:14+01:00",
@@ -68,16 +69,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "22.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fb4",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T11:20:48+01:00",
-   "title": "PC7 · A-936 · A936"
-  },
   {
    "detail": "38.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=75026d",
@@ -548,6 +539,16 @@
    "source": "Live",
    "time": "2026-12-12T11:20:46+01:00",
    "title": "J3 · HB-OEN · HBOEN"
+  },
+  {
+   "detail": "13.8 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b303a",
+   "reasons": [
+    "Selten (an 1 von 10 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-12T11:31:03+01:00",
+   "title": "A210 · HB-SGW · HBSGW"
   }
  ],
  "types_seen": {
