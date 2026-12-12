@@ -82,16 +82,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "12.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fd1",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T14:31:11+01:00",
-   "title": "EC35 · T-353 · T353"
-  },
-  {
    "detail": "26.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fde",
    "reasons": [
@@ -673,6 +663,7 @@
   "AEST": "2026-12-05",
   "ALO3": "2026-12-06",
   "AN26": "2026-12-09",
+  "AR15": "2026-12-12",
   "AS02": "2026-12-12",
   "AS32": "2026-12-03",
   "AS50": "2026-12-03",
