@@ -87,16 +87,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "20.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fa5",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T17:01:22+01:00",
-   "title": "AS32 · T-314 · T314"
-  },
-  {
    "detail": "AIRBUS HELICOPTERS EC-135/635 – 12.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fc8",
    "reasons": [
