@@ -86,26 +86,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "9.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fd0",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T15:31:13+01:00",
-   "title": "EC35 · T-354 · T354"
-  },
-  {
-   "detail": "29.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b4483",
-   "reasons": [
-    "Selten (an 1 von 8 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T15:31:13+01:00",
-   "title": "R22 · HB-ZYP · HBZYP"
-  },
-  {
    "detail": "32.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=a8cac3",
    "reasons": [
