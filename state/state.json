@@ -82,26 +82,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "33.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b0783",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T14:20:57+01:00",
-   "title": "C150 · HB-CVZ · HBCVZ"
-  },
-  {
-   "detail": "26.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fd9",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T14:20:57+01:00",
-   "title": "AS32 · T-340 · TESTR11"
-  },
-  {
    "detail": "12.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fd1",
    "reasons": [
@@ -773,6 +753,7 @@
   "C700": "2026-12-03",
   "C72R": "2026-12-12",
   "C750": "2026-12-10",
+  "C77R": "2026-12-12",
   "C82S": "2026-12-04",
   "CL30": "2026-12-04",
   "CL35": "2026-12-03",
@@ -784,6 +765,7 @@
   "CRJ7": "2026-12-06",
   "CRJ9": "2026-12-04",
   "CRJX": "2026-12-03",
+  "D250": "2026-12-12",
   "DA40": "2026-12-04",
   "DA42": "2026-12-03",
   "DA50": "2026-12-08",
@@ -850,6 +832,7 @@
   "J328": "2026-12-03",
   "K100": "2026-12-05",
   "K35R": "2026-12-03",
+  "KFAB": "2026-12-12",
   "KMAX": "2026-12-03",
   "L12": "2026-12-07",
   "LJ35": "2026-12-03",
