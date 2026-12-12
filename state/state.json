@@ -7,8 +7,10 @@
   "live:4b0783:2026-12-10": "2026-12-10T14:20:57+01:00",
   "live:4b08c3:2026-12-12": "2026-12-12T09:40:51+01:00",
   "live:4b1bf7:2026-12-11": "2026-12-11T20:41:05+01:00",
+  "live:4b219f:2026-12-12": "2026-12-12T10:10:51+01:00",
   "live:4b301c:2026-12-12": "2026-12-12T09:10:49+01:00",
   "live:4b3037:2026-12-12": "2026-12-12T10:01:36+01:00",
+  "live:4b4156:2026-12-12": "2026-12-12T10:10:51+01:00",
   "live:4b4430:2026-12-11": "2026-12-11T16:10:51+01:00",
   "live:4b4483:2026-12-10": "2026-12-10T15:31:13+01:00",
   "live:4b4e42:2026-12-11": "2026-12-11T16:20:55+01:00",
@@ -57,26 +59,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "8.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fce",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T10:10:48+01:00",
-   "title": "EC35 · T-356 · T356"
-  },
-  {
-   "detail": "8.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f9b",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T10:10:48+01:00",
-   "title": "AS32 · T-324 · T324"
-  },
   {
    "detail": "28.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f9d",
@@ -477,6 +459,26 @@
    "source": "Live",
    "time": "2026-12-12T10:01:36+01:00",
    "title": "A210 · HB-SGT · HBSGT"
+  },
+  {
+   "detail": "38.3 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b4156",
+   "reasons": [
+    "Erstbesuch (Typ noch nie gesehen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-12T10:10:51+01:00",
+   "title": "PNR3 · HB-YTI · HBYTI"
+  },
+  {
+   "detail": "24.8 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b219f",
+   "reasons": [
+    "Erstbesuch (Typ noch nie gesehen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-12T10:10:51+01:00",
+   "title": "E300 · HB-MTB · HBMTB"
   }
  ],
  "types_seen": {
@@ -609,6 +611,7 @@
   "E195": "2026-12-03",
   "E290": "2026-12-03",
   "E295": "2026-12-03",
+  "E300": "2026-12-12",
   "E35L": "2026-12-03",
   "E50P": "2026-12-03",
   "E545": "2026-12-09",
@@ -684,6 +687,7 @@
   "PC6T": "2026-12-08",
   "PC7": "2026-12-03",
   "PIVI": "2026-12-08",
+  "PNR3": "2026-12-12",
   "PRM1": "2026-12-03",
   "PULS": "2026-12-08",
   "R22": "2026-12-03",
