@@ -87,16 +87,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "0.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=440ab8",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T16:50:57+01:00",
-   "title": "GA5C · OE-LUB · BRJ758"
-  },
-  {
    "detail": "20.3 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fa5",
    "reasons": [
