@@ -8,6 +8,7 @@
   "live:440ab8:2026-12-10": "2026-12-10T16:50:57+01:00",
   "live:4b0783:2026-12-10": "2026-12-10T14:20:57+01:00",
   "live:4b08c3:2026-12-12": "2026-12-12T09:40:51+01:00",
+  "live:4b1317:2026-12-12": "2026-12-12T10:50:49+01:00",
   "live:4b1bf7:2026-12-11": "2026-12-11T20:41:05+01:00",
   "live:4b219f:2026-12-12": "2026-12-12T10:10:51+01:00",
   "live:4b22ad:2026-12-12": "2026-12-12T10:20:48+01:00",
@@ -63,16 +64,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "33.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f9a",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-10T10:40:53+01:00",
-   "title": "AS32 · T-325 · HOVER41"
-  },
   {
    "detail": "30.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f9c",
@@ -513,6 +504,16 @@
    "source": "Live",
    "time": "2026-12-12T10:40:51+01:00",
    "title": "A210 · HB-SFX · HBSFX"
+  },
+  {
+   "detail": "35.4 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b1317",
+   "reasons": [
+    "Selten (an 1 von 10 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-12T10:50:49+01:00",
+   "title": "AS02 · HB-HFZ · HBHFZ"
   }
  ],
  "types_seen": {
