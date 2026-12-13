@@ -71,16 +71,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f5a",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-11T14:01:21+01:00",
-   "title": "PC21 · A-108 · TES51"
-  },
-  {
    "detail": "22.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fda",
    "reasons": [
