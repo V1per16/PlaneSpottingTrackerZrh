@@ -82,16 +82,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "10.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fc0",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-11T09:20:46+01:00",
-   "title": "EC35 · T-370 · PANDA11"
-  },
-  {
    "detail": "25.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fca",
    "reasons": [
