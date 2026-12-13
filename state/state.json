@@ -72,16 +72,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "32.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=a8cf27",
-   "reasons": [
-    "Selten (an 1 von 9 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-11T13:50:49+01:00",
-   "title": "B429 · N667KM · N667KM"
-  },
-  {
    "detail": "39.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f5a",
    "reasons": [
