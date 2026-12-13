@@ -62,16 +62,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b1bf7",
-   "reasons": [
-    "Selten (an 1 von 9 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-11T20:41:05+01:00",
-   "title": "SIRA · HB-KPJ · HBKPJ"
-  },
-  {
    "detail": "8.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f9a",
    "reasons": [
