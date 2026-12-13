@@ -66,16 +66,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "22.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b4430",
-   "reasons": [
-    "Selten (an 1 von 9 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-11T16:10:51+01:00",
-   "title": "G2CA · HB-ZVK · HBZVK"
-  },
-  {
    "detail": "15.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b4e42",
    "reasons": [
