@@ -56,16 +56,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "22.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b256d",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T11:20:46+01:00",
-   "title": "J3 · HB-OEN · HBOEN"
-  },
-  {
    "detail": "13.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b303a",
    "reasons": [
