@@ -56,26 +56,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "23.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b065f",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T11:01:14+01:00",
-   "title": "C72R · HB-CKT · HBCKT"
-  },
-  {
-   "detail": "26.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b4476",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T11:01:14+01:00",
-   "title": "EC20 · HB-ZYC · HBZYC"
-  },
-  {
    "detail": "17.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3858bb",
    "reasons": [
