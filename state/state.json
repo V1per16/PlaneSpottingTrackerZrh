@@ -55,36 +55,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "33.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b088a",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T12:10:59+01:00",
-   "title": "M20T · HB-DGC · HBDGC"
-  },
-  {
-   "detail": "39.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=440017",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T12:10:59+01:00",
-   "title": "BU31 · OE-APY · OEANN"
-  },
-  {
-   "detail": "34.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b1ba8",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T12:20:50+01:00",
-   "title": "P208 · HB-KMI · HBKMI"
-  },
-  {
    "detail": "37.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b24fe",
    "reasons": [
@@ -520,6 +490,7 @@
   "P32R": "2026-12-03",
   "P46T": "2026-12-03",
   "PA18": "2026-12-12",
+  "PA30": "2026-12-14",
   "PA31": "2026-12-03",
   "PA44": "2026-12-10",
   "PA46": "2026-12-03",
