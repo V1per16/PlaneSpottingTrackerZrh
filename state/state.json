@@ -46,7 +46,6 @@
   "live:4b4476:2026-12-12": "2026-12-12T11:01:14+01:00",
   "live:4b4e42:2026-12-11": "2026-12-11T16:20:55+01:00",
   "live:4b7f5a:2026-12-11": "2026-12-11T14:01:21+01:00",
-  "live:4b7f9a:2026-12-11": "2026-12-11T08:31:04+01:00",
   "live:4b7f9a:2026-12-12": "2026-12-12T07:50:52+01:00",
   "live:4b7fbe:2026-12-11": "2026-12-11T10:10:53+01:00",
   "live:4b7fc0:2026-12-11": "2026-12-11T09:20:46+01:00",
@@ -61,16 +60,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "38.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=39ad47",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T08:31:02+01:00",
-   "title": "R300 · F-HLKH · FHLKH"
-  },
   {
    "detail": "15.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b301c",
