@@ -49,31 +49,12 @@
   "live:4b7f9a:2026-12-12": "2026-12-12T07:50:52+01:00",
   "live:4b7fda:2026-12-11": "2026-12-11T14:10:54+01:00",
   "live:8940c0:2026-12-13": "2026-12-13T13:31:04+01:00",
+  "live:8940c0:2026-12-14": "2026-12-14T10:21:02+01:00",
   "live:a8cf27:2026-12-11": "2026-12-11T13:50:49+01:00"
  },
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "37.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3ffbcf",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T10:20:48+01:00",
-   "title": "SAVG · D-MHMK · DMHMK"
-  },
-  {
-   "detail": "29.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b22ad",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T10:20:48+01:00",
-   "title": "AC11 · HB-NDL · HBNDL"
-  },
   {
    "detail": "29.2 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b2fa6",
@@ -404,6 +385,16 @@
    "source": "Live",
    "time": "2026-12-13T15:40:46+01:00",
    "title": "LJ40 · I-AVNH · VND007H"
+  },
+  {
+   "detail": "0.7 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=8940c0",
+   "reasons": [
+    "Militär"
+   ],
+   "source": "Live",
+   "time": "2026-12-14T10:21:02+01:00",
+   "title": "GA6C · A9C-BHR · BAH16"
   }
  ],
  "types_seen": {
