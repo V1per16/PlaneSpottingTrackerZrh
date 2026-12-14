@@ -14,6 +14,7 @@
   "live:440017:2026-12-12": "2026-12-12T12:10:59+01:00",
   "live:471f14:2026-12-13": "2026-12-13T13:10:47+01:00",
   "live:48d247:2026-12-12": "2026-12-12T14:10:47+01:00",
+  "live:4a5065:2026-12-14": "2026-12-14T13:40:52+01:00",
   "live:4b065f:2026-12-12": "2026-12-12T11:01:14+01:00",
   "live:4b06a2:2026-12-12": "2026-12-12T16:20:53+01:00",
   "live:4b07b4:2026-12-12": "2026-12-12T14:10:47+01:00",
@@ -54,26 +55,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "20.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b326d",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T13:31:26+01:00",
-   "title": "C152 · HB-TCN · HBTCN"
-  },
-  {
-   "detail": "26.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3d1a56",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T13:40:51+01:00",
-   "title": "C152 · D-EIFM · DEIFM"
-  },
   {
    "detail": "31.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b4124",
@@ -234,6 +215,16 @@
    "source": "Live",
    "time": "2026-12-14T10:40:48+01:00",
    "title": "F260 · HB-EGO · HBEGO"
+  },
+  {
+   "detail": "1.7 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4a5065",
+   "reasons": [
+    "Selten (an 1 von 12 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-14T13:40:52+01:00",
+   "title": "C208 · YR-TCE · YRTCE"
   }
  ],
  "types_seen": {
