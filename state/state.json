@@ -56,16 +56,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "13.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b303a",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T11:31:03+01:00",
-   "title": "A210 · HB-SGW · HBSGW"
-  },
-  {
    "detail": "38.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3ffa30",
    "reasons": [
