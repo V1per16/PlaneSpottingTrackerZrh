@@ -55,56 +55,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "31.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b4124",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T14:10:47+01:00",
-   "title": "FOX · HB-YRK · HBYRK"
-  },
-  {
-   "detail": "26.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b07b4",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T14:10:47+01:00",
-   "title": "C152 · HB-CXW · HBCXW"
-  },
-  {
-   "detail": "17.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=48d247",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T14:10:47+01:00",
-   "title": "PZ06 · SP-WTH · SPWTH"
-  },
-  {
-   "detail": "25.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b325b",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T14:10:47+01:00",
-   "title": "PKAN · HB-TBV · HBTBV"
-  },
-  {
-   "detail": "14.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3ff741",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T14:10:47+01:00",
-   "title": "ZZZZ · D-MDUE · DMDUE"
-  },
-  {
    "detail": "36.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b3a82",
    "reasons": [
