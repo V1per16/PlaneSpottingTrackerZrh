@@ -55,16 +55,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "36.9 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3d0e88",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T13:20:47+01:00",
-   "title": "ULAC · D-EDTG · DEDTG"
-  },
-  {
    "detail": "20.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b326d",
    "reasons": [
