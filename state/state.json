@@ -60,16 +60,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "19.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b08c3",
-   "reasons": [
-    "Selten (an 1 von 10 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T09:40:51+01:00",
-   "title": "M20P · HB-DIH · HBDIH"
-  },
-  {
    "detail": "19.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b3037",
    "reasons": [
