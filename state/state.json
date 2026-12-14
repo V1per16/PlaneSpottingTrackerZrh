@@ -62,16 +62,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "8.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7f9a",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-12T07:50:52+01:00",
-   "title": "AS32 · T-325 · T325"
-  },
-  {
    "detail": "38.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=39ad47",
    "reasons": [
@@ -586,6 +576,7 @@
   "C42": "2026-12-05",
   "C510": "2026-12-03",
   "C525": "2026-12-03",
+  "C55B": "2026-12-14",
   "C560": "2026-12-09",
   "C56X": "2026-12-03",
   "C650": "2026-12-04",
