@@ -18,6 +18,7 @@
   "live:4b0b3a:2026-12-14": "2026-12-14T10:40:48+01:00",
   "live:4b0c81:2026-12-15": "2026-12-15T11:01:26+01:00",
   "live:4b1b1b:2026-12-15": "2026-12-15T10:20:56+01:00",
+  "live:4b2816:2026-12-15": "2026-12-15T15:40:52+01:00",
   "live:4b366f:2026-12-15": "2026-12-15T14:20:58+01:00",
   "live:4b3c8a:2026-12-15": "2026-12-15T14:10:50+01:00",
   "live:4b3f93:2026-12-15": "2026-12-15T13:40:48+01:00",
@@ -37,16 +38,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "13.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3009ac",
-   "reasons": [
-    "Selten (an 1 von 11 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-13T15:40:46+01:00",
-   "title": "LJ40 · I-AVNH · VND007H"
-  },
   {
    "detail": "0.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=8940c0",
@@ -327,6 +318,16 @@
    "source": "Live",
    "time": "2026-12-15T15:01:28+01:00",
    "title": "ADSBTEST"
+  },
+  {
+   "detail": "22.2 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b2816",
+   "reasons": [
+    "Selten (an 1 von 13 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-15T15:40:52+01:00",
+   "title": "P32R · HB-PES · HBPES"
   }
  ],
  "types_seen": {
