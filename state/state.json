@@ -54,16 +54,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "26.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3cc24f",
-   "reasons": [
-    "Selten (an 1 von 11 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-13T06:40:50+01:00",
-   "title": "C560 · D-CAWT · AWH96A"
-  },
-  {
    "detail": "12.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=471f14",
    "reasons": [
