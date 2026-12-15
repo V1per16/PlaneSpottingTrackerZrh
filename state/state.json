@@ -43,17 +43,6 @@
  "recent": [
   {
    "detail": "13.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=8940c0",
-   "reasons": [
-    "Militär",
-    "Selten (an 1 von 11 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-13T13:31:04+01:00",
-   "title": "GA6C · A9C-BHR · BAH16"
-  },
-  {
-   "detail": "13.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3009ac",
    "reasons": [
     "Selten (an 1 von 11 Tagen)"
