@@ -7,6 +7,7 @@
   "live:3d39ce:2026-12-14": "2026-12-14T16:10:57+01:00",
   "live:3d476c:2026-12-15": "2026-12-15T10:50:52+01:00",
   "live:3feefa:2026-12-15": "2026-12-15T12:50:51+01:00",
+  "live:3ff41c:2026-12-15": "2026-12-15T13:10:52+01:00",
   "live:3ff741:2026-12-12": "2026-12-12T14:10:47+01:00",
   "live:471f14:2026-12-13": "2026-12-13T13:10:47+01:00",
   "live:48d247:2026-12-12": "2026-12-12T14:10:47+01:00",
@@ -41,16 +42,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "12.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=471f14",
-   "reasons": [
-    "Selten (an 1 von 11 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-13T13:10:47+01:00",
-   "title": "BE40 · HA-LUA · XMT2UA"
-  },
   {
    "detail": "13.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=8940c0",
@@ -272,6 +263,16 @@
    "source": "Live",
    "time": "2026-12-15T12:50:51+01:00",
    "title": "FK9 · D-MRHA · DMRHA"
+  },
+  {
+   "detail": "30.6 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=3ff41c",
+   "reasons": [
+    "Selten (an 1 von 13 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-15T13:10:52+01:00",
+   "title": "VL3 · D-MMDZ · DMMDZ"
   }
  ],
  "types_seen": {
