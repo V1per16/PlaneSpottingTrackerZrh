@@ -37,21 +37,12 @@
   "live:8940c0:2026-12-14": "2026-12-14T10:21:02+01:00",
   "live:a07098:2026-12-16": "2026-12-16T10:20:54+01:00",
   "live:a0a7bd:2026-12-15": "2026-12-15T16:01:26+01:00",
+  "live:a0e38c:2026-12-16": "2026-12-16T10:40:49+01:00",
   "live:a28781:2026-12-15": "2026-12-15T14:31:11+01:00"
  },
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "21.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b0b3a",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-14T10:40:48+01:00",
-   "title": "F260 · HB-EGO · HBEGO"
-  },
   {
    "detail": "1.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4a5065",
@@ -382,6 +373,16 @@
    "source": "Live",
    "time": "2026-12-16T10:20:54+01:00",
    "title": "COL4 · N1274A · N1274A"
+  },
+  {
+   "detail": "33.0 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=a0e38c",
+   "reasons": [
+    "Selten (an 1 von 14 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-16T10:40:49+01:00",
+   "title": "C180 · N1565M · N1565M"
   }
  ],
  "types_seen": {
