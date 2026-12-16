@@ -49,16 +49,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "AEROSPATIALE AS-332 Super Puma – 6.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fa7",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-14T17:40:52+01:00",
-   "title": "AS32 · T-312 · T312"
-  },
-  {
    "detail": "25.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b4034",
    "reasons": [
