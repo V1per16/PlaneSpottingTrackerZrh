@@ -46,16 +46,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "1.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4a5065",
-   "reasons": [
-    "Selten (an 1 von 12 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-14T13:40:52+01:00",
-   "title": "C208 · YR-TCE · YRTCE"
-  },
-  {
    "detail": "31.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b06c1",
    "reasons": [
