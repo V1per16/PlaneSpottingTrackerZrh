@@ -46,16 +46,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "31.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b06c1",
-   "reasons": [
-    "Selten (an 1 von 12 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-14T13:50:50+01:00",
-   "title": "C206 · HB-CON · HBCON"
-  },
-  {
    "detail": "21.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b4089",
    "reasons": [
