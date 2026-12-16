@@ -50,16 +50,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "21.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b4089",
-   "reasons": [
-    "Selten (an 1 von 12 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-14T15:01:36+01:00",
-   "title": "RV6 · HB-YLL · HBYLL"
-  },
-  {
    "detail": "39.2 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3d39ce",
    "reasons": [
