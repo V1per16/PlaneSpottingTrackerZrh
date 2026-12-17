@@ -48,16 +48,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "14.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b0c81",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T11:01:26+01:00",
-   "title": "CH7A · HB-ETD · HBETD"
-  },
-  {
    "detail": "19.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=506f5e",
    "reasons": [
