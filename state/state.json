@@ -50,16 +50,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "17.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b3f93",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T13:40:48+01:00",
-   "title": "RV12 · HB-YBZ · HBYBZ"
-  },
-  {
    "detail": "30.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3d2c7e",
    "reasons": [
