@@ -50,16 +50,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "25.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b4034",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T09:01:23+01:00",
-   "title": "EUPA · HB-YIE · HBYIE"
-  },
-  {
    "detail": "7.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fa7",
    "reasons": [
