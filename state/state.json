@@ -49,16 +49,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3feefa",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T12:50:51+01:00",
-   "title": "FK9 · D-MRHA · DMRHA"
-  },
-  {
    "detail": "30.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3ff41c",
    "reasons": [
@@ -419,6 +409,7 @@
   "C182": "2026-12-03",
   "C206": "2026-12-12",
   "C208": "2026-12-05",
+  "C210": "2026-12-17",
   "C25A": "2026-12-03",
   "C25B": "2026-12-03",
   "C25C": "2026-12-03",
