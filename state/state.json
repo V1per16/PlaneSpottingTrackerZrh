@@ -51,26 +51,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "22.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b2816",
-   "reasons": [
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T15:40:52+01:00",
-   "title": "P32R · HB-PES · HBPES"
-  },
-  {
-   "detail": "14.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b365d",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T15:50:52+01:00",
-   "title": "JUNR · HB-UPH · HBUPH"
-  },
-  {
    "detail": "38.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=a0a7bd",
    "reasons": [
