@@ -50,26 +50,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "7.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fa7",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T09:20:56+01:00",
-   "title": "AS32 · T-312 · T312"
-  },
-  {
-   "detail": "32.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b012b",
-   "reasons": [
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T09:31:08+01:00",
-   "title": "AT45 · HB-ALN · JGH062"
-  },
-  {
    "detail": "13.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b1b1b",
    "reasons": [
