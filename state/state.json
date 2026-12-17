@@ -50,16 +50,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "38.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b366f",
-   "reasons": [
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T14:20:58+01:00",
-   "title": "WACF · HB-UPZ · HBUPZ"
-  },
-  {
    "detail": "31.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=a28781",
    "reasons": [
