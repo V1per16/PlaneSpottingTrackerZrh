@@ -37,6 +37,7 @@
   "live:4b7fa7:2026-12-15": "2026-12-15T09:20:56+01:00",
   "live:4b7fcf:2026-12-16": "2026-12-16T13:20:53+01:00",
   "live:4bae41:2026-12-16": "2026-12-16T18:31:10+01:00",
+  "live:4ca44b:2026-12-17": "2026-12-17T11:50:51+01:00",
   "live:506f22:2026-12-15": "2026-12-15T11:31:07+01:00",
   "live:506f5e:2026-12-15": "2026-12-15T11:31:07+01:00",
   "live:a07098:2026-12-16": "2026-12-16T10:20:54+01:00",
@@ -47,16 +48,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "13.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b405b",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T11:40:56+01:00",
-   "title": "EXPR · HB-YJR · HBYJR"
-  },
   {
    "detail": "19.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b40c5",
@@ -336,6 +327,16 @@
    "source": "Live",
    "time": "2026-12-16T18:31:10+01:00",
    "title": "AAT3 · TC-KRA · TCKRA"
+  },
+  {
+   "detail": "30.2 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4ca44b",
+   "reasons": [
+    "Militär"
+   ],
+   "source": "Live",
+   "time": "2026-12-17T11:50:51+01:00",
+   "title": "PC12 · 280 · PCH280"
   }
  ],
  "types_seen": {
