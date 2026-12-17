@@ -49,26 +49,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "19.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b40c5",
-   "reasons": [
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T12:01:24+01:00",
-   "title": "RV8 · HB-YNT · HBYNT"
-  },
-  {
-   "detail": "13.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4ab498",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T12:01:24+01:00",
-   "title": "P28U · SE-MDX · SEMDX"
-  },
-  {
    "detail": "39.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3feefa",
    "reasons": [
