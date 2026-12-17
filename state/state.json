@@ -48,16 +48,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3d476c",
-   "reasons": [
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T10:50:52+01:00",
-   "title": "BREZ · D-EZHK · DEZHK"
-  },
-  {
    "detail": "14.2 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b0c81",
    "reasons": [
