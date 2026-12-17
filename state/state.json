@@ -48,37 +48,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "19.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=506f5e",
-   "reasons": [
-    "Militär",
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T11:31:07+01:00",
-   "title": "PC9 · L9-62 · LSV961"
-  },
-  {
-   "detail": "20.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b0b25",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T11:31:07+01:00",
-   "title": "DR10 · HB-EFT · HBEFT"
-  },
-  {
-   "detail": "22.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=506f22",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T11:31:07+01:00",
-   "title": "PC6T · L6-02 · LSV602"
-  },
-  {
    "detail": "13.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b405b",
    "reasons": [
