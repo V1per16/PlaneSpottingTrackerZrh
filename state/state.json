@@ -51,16 +51,6 @@
  "recent": [
   {
    "detail": "38.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3ff116",
-   "reasons": [
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T16:40:53+01:00",
-   "title": "CLON · D-MCVN · DMXIN"
-  },
-  {
-   "detail": "38.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3c542c",
    "reasons": [
     "Seltener Typ"
