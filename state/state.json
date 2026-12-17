@@ -49,26 +49,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "30.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3d2c7e",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T14:10:50+01:00",
-   "title": "H207 · D-EPCG · DEPCG"
-  },
-  {
-   "detail": "24.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b3c8a",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T14:10:50+01:00",
-   "title": "CRUZ · HB-WYC · HBWYC"
-  },
-  {
    "detail": "38.3 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b366f",
    "reasons": [
