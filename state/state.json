@@ -50,26 +50,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "31.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=a28781",
-   "reasons": [
-    "Selten (an 1 von 13 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T14:31:11+01:00",
-   "title": "C421 · N262MC · N262MC"
-  },
-  {
-   "detail": "34.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3ff208",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-15T14:31:11+01:00",
-   "title": "ALSL · D-MEHZ · DMEHZ"
-  },
-  {
    "detail": "27.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7f59",
    "reasons": [
@@ -540,6 +520,7 @@
   "MD52": "2026-12-16",
   "MT": "2026-12-05",
   "NG5": "2026-12-05",
+  "ONE": "2026-12-17",
   "P180": "2026-12-04",
   "P208": "2026-12-03",
   "P210": "2026-12-11",
