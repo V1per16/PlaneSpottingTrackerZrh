@@ -12,7 +12,6 @@
   "live:3ff11e:2026-12-16": "2026-12-16T13:10:51+01:00",
   "live:3ff208:2026-12-15": "2026-12-15T14:31:11+01:00",
   "live:3ff323:2026-12-16": "2026-12-16T12:31:11+01:00",
-  "live:3ff41c:2026-12-15": "2026-12-15T13:10:52+01:00",
   "live:440bc6:2026-12-16": "2026-12-16T14:40:53+01:00",
   "live:49d64d:2026-12-18": "2026-12-18T11:10:55+01:00",
   "live:4b055f:2026-12-16": "2026-12-16T14:40:53+01:00",
@@ -41,16 +40,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "30.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3ff11e",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-16T13:10:51+01:00",
-   "title": "JK05 · D-MBFN · DMJRH"
-  },
   {
    "detail": "13.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fcf",
