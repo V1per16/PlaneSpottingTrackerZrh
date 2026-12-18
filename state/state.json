@@ -42,26 +42,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "34.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=39d170",
-   "reasons": [
-    "Selten (an 1 von 14 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-16T12:31:11+01:00",
-   "title": "EC30 · F-HULQ · FHULQ"
-  },
-  {
-   "detail": "37.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3ff323",
-   "reasons": [
-    "Selten (an 1 von 14 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-16T12:31:11+01:00",
-   "title": "WT9 · D-MYZI · DMYZI"
-  },
-  {
    "detail": "30.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3ff11e",
    "reasons": [
@@ -549,6 +529,7 @@
   "SF25": "2026-12-12",
   "SF34": "2026-12-03",
   "SF50": "2026-12-04",
+  "SHRK": "2026-12-18",
   "SIRA": "2026-12-03",
   "SLG2": "2026-12-15",
   "SR20": "2026-12-16",
