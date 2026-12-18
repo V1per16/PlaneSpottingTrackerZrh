@@ -41,16 +41,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "13.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fcf",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-16T13:20:53+01:00",
-   "title": "EC35 · T-355 · T355"
-  },
-  {
    "detail": "26.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=440bc6",
    "reasons": [
