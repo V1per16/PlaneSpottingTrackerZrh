@@ -32,16 +32,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "12.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4bae41",
-   "reasons": [
-    "Selten (an 1 von 14 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-16T18:31:10+01:00",
-   "title": "AAT3 · TC-KRA · TCKRA"
-  },
-  {
    "detail": "30.2 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4ca44b",
    "reasons": [
