@@ -30,16 +30,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "GULFSTREAM G600 – 18.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=8940c0",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-17T14:01:27+01:00",
-   "title": "GA6C · A9C-BHR · BAH16"
-  },
-  {
    "detail": "33.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=aba8da",
    "reasons": [
