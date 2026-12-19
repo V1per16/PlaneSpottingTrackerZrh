@@ -32,16 +32,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "30.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4ca44b",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-17T11:50:51+01:00",
-   "title": "PC12 · 280 · PCH280"
-  },
-  {
    "detail": "39.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=391446",
    "reasons": [
