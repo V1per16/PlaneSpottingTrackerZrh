@@ -30,16 +30,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "33.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=aba8da",
-   "reasons": [
-    "Selten (an 1 von 15 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-17T14:20:52+01:00",
-   "title": "TBM7 · N850RL · N850RL"
-  },
-  {
    "detail": "22.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3d0586",
    "reasons": [
