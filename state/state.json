@@ -9,6 +9,10 @@
   "live:49d64d:2026-12-18": "2026-12-18T11:10:55+01:00",
   "live:4b1ebb:2026-12-19": "2026-12-19T12:41:04+01:00",
   "live:4b43fa:2026-12-18": "2026-12-18T13:41:14+01:00",
+  "live:4b5c4d:2026-12-19": "2026-12-19T15:31:16+01:00",
+  "live:4b5c4f:2026-12-19": "2026-12-19T15:31:16+01:00",
+  "live:4b5c50:2026-12-19": "2026-12-19T15:31:16+01:00",
+  "live:4b5c53:2026-12-19": "2026-12-19T15:31:16+01:00",
   "live:4b5d2e:2026-12-19": "2026-12-19T09:01:34+01:00",
   "live:4b5d4e:2026-12-19": "2026-12-19T06:40:54+01:00",
   "live:4bae41:2026-12-16": "2026-12-16T18:31:10+01:00",
@@ -164,6 +168,46 @@
    "source": "Live",
    "time": "2026-12-19T13:20:59+01:00",
    "title": "GA6C · A9C-BHR · BAH16"
+  },
+  {
+   "detail": "0.7 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b5c4d",
+   "reasons": [
+    "Selten (an 1 von 17 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-19T15:31:16+01:00",
+   "title": "EMER · EMER · FLORI513"
+  },
+  {
+   "detail": "0.1 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b5c50",
+   "reasons": [
+    "Selten (an 1 von 17 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-19T15:31:16+01:00",
+   "title": "EMER · EMER · FLORIAN4"
+  },
+  {
+   "detail": "0.1 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b5c53",
+   "reasons": [
+    "Selten (an 1 von 17 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-19T15:31:16+01:00",
+   "title": "EMER · EMER · FLORIAN8"
+  },
+  {
+   "detail": "0.1 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b5c4f",
+   "reasons": [
+    "Selten (an 1 von 17 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-19T15:31:16+01:00",
+   "title": "EMER · EMER"
   }
  ],
  "types_seen": {
