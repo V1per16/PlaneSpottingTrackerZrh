@@ -31,16 +31,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "28.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3e7840",
-   "reasons": [
-    "Selten (an 1 von 16 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-18T09:50:57+01:00",
-   "title": "GLIM · D-KKSU · DKKSU"
-  },
-  {
    "detail": "19.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=39c949",
    "reasons": [
