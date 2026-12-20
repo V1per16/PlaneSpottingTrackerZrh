@@ -30,16 +30,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "13.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b43fa",
-   "reasons": [
-    "Selten (an 1 von 16 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-18T13:41:14+01:00",
-   "title": "MD52 · HB-ZTI · HBZTI"
-  },
-  {
    "detail": "35.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3eca31",
    "reasons": [
