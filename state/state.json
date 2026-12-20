@@ -31,16 +31,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "26.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=5110c8",
-   "reasons": [
-    "Selten (an 1 von 16 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-18T05:40:52+01:00",
-   "title": "SF34 · ES-LSH · AEG432"
-  },
-  {
    "detail": "28.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3e7840",
    "reasons": [
