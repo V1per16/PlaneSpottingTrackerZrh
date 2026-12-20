@@ -31,16 +31,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "19.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=39c949",
-   "reasons": [
-    "Selten (an 1 von 16 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-18T10:10:58+01:00",
-   "title": "VTOR · F-HSKJ · FHSKJ"
-  },
-  {
    "detail": "39.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=49d64d",
    "reasons": [
