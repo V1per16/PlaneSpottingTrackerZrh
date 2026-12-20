@@ -30,16 +30,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "27.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=a00b78",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-18T12:40:54+01:00",
-   "title": "C185 · N1015F · N1015F"
-  },
-  {
    "detail": "13.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b43fa",
    "reasons": [
