@@ -28,16 +28,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "35.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3e7fbd",
-   "reasons": [
-    "Selten (an 1 von 16 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-18T15:41:18+01:00",
-   "title": "GLIM · D-KNON · DKNON"
-  },
-  {
    "detail": "1.3 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b5d4e",
    "reasons": [
