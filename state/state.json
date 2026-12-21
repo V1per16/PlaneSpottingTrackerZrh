@@ -29,16 +29,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "28.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=a91672",
-   "reasons": [
-    "Selten (an 1 von 17 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T09:11:12+01:00",
-   "title": "T210 · N685GT · N685GT"
-  },
-  {
    "detail": "37.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b1ebb",
    "reasons": [
