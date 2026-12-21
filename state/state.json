@@ -24,16 +24,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "37.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b1ebb",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T12:41:04+01:00",
-   "title": "PAY1 · HB-LQP · HBLQP"
-  },
-  {
    "detail": "1.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=8940c0",
    "reasons": [
