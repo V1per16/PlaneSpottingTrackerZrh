@@ -23,16 +23,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "0.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b5c67",
-   "reasons": [
-    "Selten (an 1 von 17 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T15:40:53+01:00",
-   "title": "EMER · EMER · FLORIAN6"
-  },
-  {
    "detail": "22.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3fec88",
    "reasons": [
