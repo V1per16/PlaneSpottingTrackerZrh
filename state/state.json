@@ -23,46 +23,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "0.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b5c4d",
-   "reasons": [
-    "Selten (an 1 von 17 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T15:31:16+01:00",
-   "title": "EMER · EMER · FLORI513"
-  },
-  {
-   "detail": "0.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b5c50",
-   "reasons": [
-    "Selten (an 1 von 17 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T15:31:16+01:00",
-   "title": "EMER · EMER · FLORIAN4"
-  },
-  {
-   "detail": "0.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b5c53",
-   "reasons": [
-    "Selten (an 1 von 17 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T15:31:16+01:00",
-   "title": "EMER · EMER · FLORIAN8"
-  },
-  {
-   "detail": "0.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b5c4f",
-   "reasons": [
-    "Selten (an 1 von 17 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T15:31:16+01:00",
-   "title": "EMER · EMER"
-  },
-  {
    "detail": "0.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b5c67",
    "reasons": [
