@@ -24,16 +24,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "1.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=8940c0",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T13:20:59+01:00",
-   "title": "GA6C · A9C-BHR · BAH16"
-  },
-  {
    "detail": "0.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b5c4d",
    "reasons": [
