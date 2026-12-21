@@ -28,16 +28,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "1.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b5d4e",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T06:40:54+01:00",
-   "title": "EMER · EMER"
-  },
-  {
    "detail": "1.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b5d2e",
    "reasons": [
