@@ -2,7 +2,6 @@
  "alerts": {
   "live:064398:2026-12-21": "2026-12-21T07:50:59+01:00",
   "live:3d114d:2026-12-20": "2026-12-20T13:20:52+01:00",
-  "live:3e7fbd:2026-12-18": "2026-12-18T15:41:18+01:00",
   "live:3fec88:2026-12-19": "2026-12-19T15:47:35+01:00",
   "live:4b1ebb:2026-12-19": "2026-12-19T12:41:04+01:00",
   "live:4b4444:2026-12-21": "2026-12-21T14:50:58+01:00",
@@ -22,16 +21,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "22.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3fec88",
-   "reasons": [
-    "Selten (an 1 von 17 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-19T15:47:35+01:00",
-   "title": "C42 · D-MFWW · DMFWW"
-  },
   {
    "detail": "32.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3d114d",
