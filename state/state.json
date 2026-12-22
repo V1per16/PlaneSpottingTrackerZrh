@@ -21,26 +21,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "34.9 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=ad2084",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-20T14:31:10+01:00",
-   "title": "T206 · N945JA · N945JA"
-  },
-  {
-   "detail": "38.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=a022eb",
-   "reasons": [
-    "Selten (an 1 von 18 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-20T14:31:10+01:00",
-   "title": "M7 · N108FB · N108FB"
-  },
-  {
    "detail": "5.3 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fa7",
    "reasons": [
