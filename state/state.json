@@ -17,16 +17,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "36.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b4444",
-   "reasons": [
-    "Selten (an 1 von 19 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-21T14:50:58+01:00",
-   "title": "B505 · HB-ZWE · HBZWE"
-  },
-  {
    "detail": "33.7 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3c1bab",
    "reasons": [
