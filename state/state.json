@@ -17,16 +17,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "24.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=7101f1",
-   "reasons": [
-    "Seltener Typ"
-   ],
-   "source": "Live",
-   "time": "2026-12-22T14:01:32+01:00",
-   "title": "B744 · HZ-WBT7 · HZWBT7"
-  },
-  {
    "detail": "34.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b1eb5",
    "reasons": [
