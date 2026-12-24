@@ -17,16 +17,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "34.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b1eb5",
-   "reasons": [
-    "Selten (an 1 von 20 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-22T14:40:55+01:00",
-   "title": "PA34 · HB-LQJ · HBLQJ"
-  },
-  {
    "detail": "36.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=a1b7b7",
    "reasons": [
