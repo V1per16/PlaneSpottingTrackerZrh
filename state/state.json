@@ -17,16 +17,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "38.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3d0e74",
-   "reasons": [
-    "Selten (an 1 von 20 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-22T12:01:31+01:00",
-   "title": "DO27 · D-EDSM · DEDSM"
-  },
-  {
    "detail": "29.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3e1eb2",
    "reasons": [
