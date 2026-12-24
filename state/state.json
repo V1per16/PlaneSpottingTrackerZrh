@@ -7,6 +7,7 @@
   "live:3e1eb2:2026-12-22": "2026-12-22T13:41:02+01:00",
   "live:440bc6:2026-12-22": "2026-12-22T15:01:38+01:00",
   "live:48c5f9:2026-12-22": "2026-12-22T22:31:34+01:00",
+  "live:4b13f1:2026-12-24": "2026-12-24T15:11:00+01:00",
   "live:4b1eb5:2026-12-22": "2026-12-22T14:40:55+01:00",
   "live:7101f1:2026-12-22": "2026-12-22T14:01:32+01:00",
   "live:8940c0:2026-12-23": "2026-12-23T13:21:01+01:00",
@@ -15,16 +16,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "37.7 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=440bc6",
-   "reasons": [
-    "Seltener Typ"
-   ],
-   "source": "Live",
-   "time": "2026-12-22T15:01:38+01:00",
-   "title": "B752 · OE-LNJ · BCS7275"
-  },
   {
    "detail": "31.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=48c5f9",
@@ -64,6 +55,16 @@
    "source": "Live",
    "time": "2026-12-24T09:20:53+01:00",
    "title": "MCR4 · F-PCAI · FPCAI"
+  },
+  {
+   "detail": "39.4 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4b13f1",
+   "reasons": [
+    "Selten (an 1 von 22 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-24T15:11:00+01:00",
+   "title": "MD3 · HB-HOJ · HBHOJ"
   }
  ],
  "types_seen": {
