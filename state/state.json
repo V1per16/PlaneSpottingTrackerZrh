@@ -17,16 +17,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "29.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=3e1eb2",
-   "reasons": [
-    "Selten (an 1 von 20 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-22T13:41:02+01:00",
-   "title": "BE58 · D-ICVA · DICVA"
-  },
-  {
    "detail": "24.5 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=7101f1",
    "reasons": [
