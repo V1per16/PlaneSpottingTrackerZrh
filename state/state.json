@@ -12,16 +12,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "37.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=06a28c",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-23T16:10:58+01:00",
-   "title": "F2TH · A7-MAX · THRB1"
-  },
-  {
    "detail": "34.3 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=386f1b",
    "reasons": [
