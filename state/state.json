@@ -14,16 +14,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b13f1",
-   "reasons": [
-    "Selten (an 1 von 22 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-24T15:11:00+01:00",
-   "title": "MD3 · HB-HOJ · HBHOJ"
-  },
-  {
    "detail": "12.3 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=300a99",
    "reasons": [
