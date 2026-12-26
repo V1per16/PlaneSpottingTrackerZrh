@@ -1,7 +1,6 @@
 {
  "alerts": {
   "live:0200cc:2026-12-26": "2026-12-26T12:31:17+01:00",
-  "live:06a28c:2026-12-23": "2026-12-23T16:10:58+01:00",
   "live:06a28c:2026-12-25": "2026-12-25T16:20:59+01:00",
   "live:300a99:2026-12-24": "2026-12-24T16:01:42+01:00",
   "live:3431c9:2026-12-26": "2026-12-26T16:01:27+01:00",
@@ -15,16 +14,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "12.3 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=300a99",
-   "reasons": [
-    "Selten (an 1 von 22 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-24T16:01:42+01:00",
-   "title": "LJ45 · I-AVNK · VND004K"
-  },
   {
    "detail": "5.2 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4bcced",
