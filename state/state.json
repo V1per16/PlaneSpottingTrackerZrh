@@ -14,16 +14,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "5.2 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4bcced",
-   "reasons": [
-    "Seltener Typ"
-   ],
-   "source": "Live",
-   "time": "2026-12-25T10:01:38+01:00",
-   "title": "A310 · TC-SGM · THY6443"
-  },
-  {
    "detail": "1.4 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=06a28c",
    "reasons": [
