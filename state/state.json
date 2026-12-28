@@ -16,16 +16,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "10.4 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4cc548",
-   "reasons": [
-    "Selten (an 1 von 24 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-26T12:10:58+01:00",
-   "title": "B39M · TF-ICD · ICE12C"
-  },
-  {
    "detail": "13.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=0200cc",
    "reasons": [
