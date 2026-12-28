@@ -17,16 +17,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "36.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4bd8ac",
-   "reasons": [
-    "Seltener Typ"
-   ],
-   "source": "Live",
-   "time": "2026-12-26T15:31:14+01:00",
-   "title": "A310 · TC-VEL · THY6419"
-  },
-  {
    "detail": "15.2 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=3431c9",
    "reasons": [
