@@ -1,6 +1,7 @@
 {
  "alerts": {
   "live:3431c9:2026-12-26": "2026-12-26T16:01:27+01:00",
+  "live:4400d0:2026-12-29": "2026-12-29T15:51:21+01:00",
   "live:48548c:2026-12-28": "2026-12-28T13:11:00+01:00",
   "live:4b079e:2026-12-29": "2026-12-29T10:51:00+01:00",
   "live:4b0a26:2026-12-27": "2026-12-27T14:11:10+01:00",
@@ -19,16 +20,6 @@
  "first_run": "2026-12-03T09:33:56+01:00",
  "heartbeat": "2026-12",
  "recent": [
-  {
-   "detail": "29.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=7c4020",
-   "reasons": [
-    "Selten (an 1 von 25 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-27T15:50:56+01:00",
-   "title": "AEST · VH-MYA · VHMYA"
-  },
   {
    "detail": "16.1 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fd2",
@@ -138,6 +129,16 @@
    "source": "Live",
    "time": "2026-12-29T14:41:03+01:00",
    "title": "PP3 · HB-RBX · HBRBX"
+  },
+  {
+   "detail": "14.8 NM von ZRH",
+   "link": "https://globe.adsb.lol/?icao=4400d0",
+   "reasons": [
+    "Selten (an 1 von 27 Tagen)"
+   ],
+   "source": "Live",
+   "time": "2026-12-29T15:51:21+01:00",
+   "title": "ASTR · OE-GBD · TYW433"
   }
  ],
  "types_seen": {
