@@ -20,16 +20,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "12.8 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b0a26",
-   "reasons": [
-    "Erstbesuch (Typ noch nie gesehen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-27T14:11:10+01:00",
-   "title": "M22 · HB-DVY · HBDVY"
-  },
-  {
    "detail": "29.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=7c4020",
    "reasons": [
