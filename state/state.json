@@ -20,16 +20,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "39.9 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=48548c",
-   "reasons": [
-    "Selten (an 1 von 26 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-28T13:11:00+01:00",
-   "title": "E75L · PH-EXK · KLC1945"
-  },
-  {
    "detail": "38.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=601142",
    "reasons": [
