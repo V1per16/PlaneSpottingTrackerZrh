@@ -20,16 +20,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "16.1 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b7fd2",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-28T06:11:08+01:00",
-   "title": "EC35 · T-352 · SUI067"
-  },
-  {
    "detail": "0.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=896302",
    "reasons": [
