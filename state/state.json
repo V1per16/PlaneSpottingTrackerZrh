@@ -20,16 +20,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "0.9 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=896302",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-28T08:11:00+01:00",
-   "title": "A319 · A6-CJE · UAE2642"
-  },
-  {
    "detail": "39.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=48548c",
    "reasons": [
