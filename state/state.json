@@ -21,16 +21,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "38.6 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=601142",
-   "reasons": [
-    "Militär"
-   ],
-   "source": "Live",
-   "time": "2026-12-28T15:41:04+01:00",
-   "title": "A320 · EX-10001 · EX10001"
-  },
-  {
    "detail": "20.6 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b7fc8",
    "reasons": [
