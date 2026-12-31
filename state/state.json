@@ -18,16 +18,6 @@
  "heartbeat": "2026-12",
  "recent": [
   {
-   "detail": "9.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=ac6d61",
-   "reasons": [
-    "Selten (an 1 von 27 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-29T11:20:58+01:00",
-   "title": "PA31 · N90FS · N90FS"
-  },
-  {
    "detail": "17.0 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b4073",
    "reasons": [
