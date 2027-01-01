@@ -13,16 +13,6 @@
  "heartbeat": "2027-01",
  "recent": [
   {
-   "detail": "38.0 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=503edc",
-   "reasons": [
-    "Selten (an 1 von 28 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-30T12:01:35+01:00",
-   "title": "YK52 · LY-BTC · LYBTC"
-  },
-  {
    "detail": "0.8 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=89607a",
    "reasons": [
