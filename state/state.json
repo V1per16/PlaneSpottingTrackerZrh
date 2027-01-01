@@ -12,16 +12,6 @@
  "heartbeat": "2027-01",
  "recent": [
   {
-   "detail": "20.5 NM von ZRH",
-   "link": "https://globe.adsb.lol/?icao=4b0c4b",
-   "reasons": [
-    "Selten (an 1 von 28 Tagen)"
-   ],
-   "source": "Live",
-   "time": "2026-12-30T14:10:56+01:00",
-   "title": "ERCO · HB-ERB · HBERB"
-  },
-  {
    "detail": "35.9 NM von ZRH",
    "link": "https://globe.adsb.lol/?icao=4b40e4",
    "reasons": [
